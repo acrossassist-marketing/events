@@ -289,6 +289,7 @@ details.box li{margin:3px 0}
   <div id="sm-3" hidden><h3>What's your name?</h3><p>This is how the team will see you when you mark an event.</p>
     <label for="sm-name">Full name</label><input id="sm-name" type="text" autocomplete="name" placeholder="e.g. Neeraj Verma">
     <div class="merr" id="sm-e3"></div><div class="mact"><button type="button" class="pri" id="sm-save">Continue</button></div></div>
+  <div id="sm-4" hidden><h3 id="sm-who">Signed in</h3><p id="sm-mail"></p><div class="mact"><button type="button" id="sm-out">Sign out on this device</button><button type="button" class="pri" data-close>Done</button></div></div>
 </div></div>
 <div class="toast" id="toast" role="status"></div>
 
@@ -525,11 +526,11 @@ async function refreshMarks(live){
 }
 async function startSession(user){
   if(!user||!isOffice(user.email)){ME=null;dbOn=false;document.body.classList.add('nodb');document.body.classList.remove('signed');$('#signt').textContent='Sign in';return}
-  ME=user.id;
+  ME=user.id;window.__email=user.email;
   const {data:prof}=await SB.from('profiles').select('name').eq('id',ME).maybeSingle();
   if(!prof||!prof.name){openSign(3);return}
   dbOn=true;document.body.classList.remove('nodb');document.body.classList.add('signed');
-  $('#signt').textContent=(prof.name.split(' ')[0]||'Signed in');$('#signb').title='Signed in as '+user.email+'. Tap to sign out.';
+  $('#signt').textContent=(prof.name.split(' ')[0]||'Signed in');$('#signb').title='Signed in as '+user.email;
   await refreshMarks(false);
   if(!CH){let tm=null;CH=SB.channel('marks-live').on('postgres_changes',{event:'*',schema:'public',table:'marks'},()=>{clearTimeout(tm);tm=setTimeout(()=>refreshMarks(true),400)}).on('postgres_changes',{event:'*',schema:'public',table:'profiles'},()=>{clearTimeout(tm);tm=setTimeout(()=>refreshMarks(false),400)}).subscribe()}
 }
@@ -544,7 +545,7 @@ async function toggleInt(id){
   else toast(was?'Removed your interest':'Marked as interested. Everyone can see it.');
 }
 function openSign(step){
-  const m=$('#signm');m.hidden=false;[1,2,3].forEach(i=>$('#sm-'+i).hidden=i!==step);['#sm-e1','#sm-e2','#sm-e3'].forEach(x=>$(x).textContent='');
+  const m=$('#signm');m.hidden=false;[1,2,3,4].forEach(i=>$('#sm-'+i).hidden=i!==step);['#sm-e1','#sm-e2','#sm-e3'].forEach(x=>$(x).textContent='');
   setTimeout(()=>{const f={1:'#sm-email',2:'#sm-code',3:'#sm-name'}[step];$(f)&&$(f).focus()},50);
 }
 function closeSign(){$('#signm').hidden=true}
@@ -574,7 +575,7 @@ async function saveName(){
   if(error){console.error(error);err.textContent='Couldn’t save ('+(error.code||'')+' '+String(error.message||'').slice(0,80)+'). Try again.';return}
   closeSign();const {data}=await SB.auth.getUser();await startSession(data.user);toast('Welcome, '+name.split(' ')[0]+'. Tap the star on any event to mark interest.');
 }
-async function signOut(){if(!confirm('Sign out on this device?'))return;await SB.auth.signOut();if(CH){SB.removeChannel(CH);CH=null}ME=null;MARKS={};NAMES={};FIRST=true;startSession(null);render()}
+async function signOut(){closeSign();await SB.auth.signOut();if(CH){SB.removeChannel(CH);CH=null}ME=null;MARKS={};NAMES={};FIRST=true;startSession(null);render()}
 async function initDb(){
   if(!window.supabase||!window.supabase.createClient){document.body.classList.add('nodb');$('#signb').hidden=true;return}
   SB=window.supabase.createClient(SB_URL,SB_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:false}});
@@ -586,7 +587,8 @@ let tt;
 function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),3200)}
 
 document.addEventListener('click',ev=>{
-  if(ev.target.closest('#signb')){if(ME&&dbOn)signOut();else openSign(1);return}
+  if(ev.target.closest('#signb')){if(ME&&dbOn){$('#sm-who').textContent='Signed in as '+(NAMES[ME]||'you');$('#sm-mail').textContent=(window.__email||'')+' · You stay signed in on this device.';openSign(4)}else openSign(1);return}
+  if(ev.target.closest('#sm-out')){signOut();return}
   if(ev.target.closest('[data-close]')){closeSign();return}
   if(ev.target.closest('#sm-send')){sendCode();return}
   if(ev.target.closest('#sm-verify')){verifyCode();return}
