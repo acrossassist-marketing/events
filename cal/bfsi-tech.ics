@@ -5,14 +5,14 @@ CALSCALE:GREGORIAN
 METHOD:PUBLISH
 BEGIN:VEVENT
 UID:bfsi-tech@acrossassist-events
-DTSTAMP:20261214T072036Z
+DTSTAMP:20261214T091454Z
 DTSTART;VALUE=DATE:20270217
 DTEND;VALUE=DATE:20270218
 SUMMARY:BFSI Tech Innovation Summit & Awards 2027
 LOCATION:Mumbai
-DESCRIPTION:Full agenda out\; free award nominations close 15 Jan\nEvent 
- site: https://bfsitechsummit.in/\nPlanner: https://acrossassist-marketing
- .github.io/events/#bfsi-tech
+DESCRIPTION:12 speakers\; free award nominations close 15 Jan\nEvent site
+ : https://bfsitechsummit.in/\nPlanner: https://acrossassist-marketing.git
+ hub.io/events/#bfsi-tech
 URL:https://bfsitechsummit.in/
 TRANSP:TRANSPARENT
 END:VEVENT

@@ -5,15 +5,14 @@ CALSCALE:GREGORIAN
 METHOD:PUBLISH
 BEGIN:VEVENT
 UID:india-rendezvous@acrossassist-events
-DTSTAMP:20261214T072036Z
+DTSTAMP:20261214T091454Z
 DTSTART;VALUE=DATE:20270118
 DTEND;VALUE=DATE:20270122
 SUMMARY:20th India Rendezvous 2027
 LOCATION:JW Marriott Mumbai Juhu\, Mumbai
-DESCRIPTION:Insurer and reinsurer leaders\; early-bird ends 31 Dec\nEvent
-  site: https://www.asiainsurancereview.com/Events/Home/Asia/airindiarend2
- 027\nPlanner: https://acrossassist-marketing.github.io/events/#india-rend
- ezvous
+DESCRIPTION:22 sessions out\; early-bird ends 31 Dec\nEvent site: https:/
+ /www.asiainsurancereview.com/Events/Home/Asia/airindiarend2027\nPlanner: 
+ https://acrossassist-marketing.github.io/events/#india-rendezvous
 URL:https://www.asiainsurancereview.com/Events/Home/Asia/airindiarend2027
 TRANSP:TRANSPARENT
 END:VEVENT

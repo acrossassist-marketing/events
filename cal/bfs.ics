@@ -5,15 +5,15 @@ CALSCALE:GREGORIAN
 METHOD:PUBLISH
 BEGIN:VEVENT
 UID:bfs@acrossassist-events
-DTSTAMP:20261214T072036Z
+DTSTAMP:20261214T091454Z
 DTSTART;VALUE=DATE:20270210
 DTEND;VALUE=DATE:20270212
 SUMMARY:Bharat Fintech Summit 2027
 LOCATION:JW Marriott Mumbai Sahar (per earlier listing\; the 2027 page do
  esn't name it)\, Mumbai
-DESCRIPTION:Bank\, NBFC and HFC leaders\; stage time is paid\nEvent site:
-  https://bharatfintechsummit.com/\nPlanner: https://acrossassist-marketin
- g.github.io/events/#bfs
+DESCRIPTION:Bank\, NBFC and HFC leaders\; 56 speakers\nEvent site: https:
+ //bharatfintechsummit.com/\nPlanner: https://acrossassist-marketing.githu
+ b.io/events/#bfs
 URL:https://bharatfintechsummit.com/
 TRANSP:TRANSPARENT
 END:VEVENT
