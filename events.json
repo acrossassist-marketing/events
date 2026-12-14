@@ -90,7 +90,8 @@
       "eventTypeNote": "Run by ET Edge, the events business linked to ET NOW, as a commercial conference.",
       "short": "ET NOW BFSI Leadership",
       "hook": "Now listed for 16 Dec; agenda unpublished",
-      "purpose": "Sell"
+      "purpose": "Sell",
+      "format": "Conference"
     },
     {
       "id": "et-insurance",
@@ -140,7 +141,8 @@
       "eventTypeNote": "Run by ET Edge, the events business linked to ET NOW, as a commercial summit with awards.",
       "short": "ET Insurance Summit",
       "hook": "Insurer CXOs in Mumbai",
-      "purpose": "Sell"
+      "purpose": "Sell",
+      "format": "Conference"
     },
     {
       "id": "iijs-signature-2027",
@@ -214,7 +216,8 @@
       "isNew": true,
       "eventType": "Industry body",
       "eventTypeNote": "Organised by GJEPC, the government-backed export promotion council for gems and jewellery.",
-      "purpose": "Sell"
+      "purpose": "Sell",
+      "format": "Expo"
     },
     {
       "id": "india-rendezvous",
@@ -294,7 +297,8 @@
       "eventTypeNote": "Co-organised by GIC Re (the national reinsurer) and Asia Insurance Review, supported by IRDAI, IFSCA and GIFT City, with sponsorship tiers.",
       "short": "India Rendezvous",
       "hook": "22 sessions out; early-bird ends 31 Dec",
-      "purpose": "Sell"
+      "purpose": "Sell",
+      "format": "Conference"
     },
     {
       "id": "satte",
@@ -369,7 +373,8 @@
       "eventTypeNote": "Commercial exhibition run by Informa Markets in India. Trade visitor entry is free; exhibitors and sponsors pay.",
       "short": "SATTE",
       "hook": "Awards open, incl. Technology & Distribution",
-      "purpose": "Sell"
+      "purpose": "Sell",
+      "format": "Expo"
     },
     {
       "id": "otm",
@@ -412,7 +417,8 @@
       "eventTypeNote": "Commercial exhibition run by Fairfest Media. Trade visitor entry is free; exhibitors and sponsors pay.",
       "short": "OTM Mumbai",
       "hook": "Outbound travel trade show in Mumbai",
-      "purpose": "Sell"
+      "purpose": "Sell",
+      "format": "Expo"
     },
     {
       "id": "bmge",
@@ -473,7 +479,8 @@
       "eventTypeNote": "Government-backed expo supported by the Ministry of Commerce & Industry, with industry associations running the individual shows.",
       "short": "Bharat Mobility Expo",
       "hook": "Car and two-wheeler OEMs; Dealers' Day 5 Feb",
-      "purpose": "Sell"
+      "purpose": "Sell",
+      "format": "Expo"
     },
     {
       "id": "bfs",
@@ -581,7 +588,8 @@
       "eventTypeNote": "Run by The Digital Fifth, a consulting firm, as a commercial conference with exhibitor and product-launch slots.",
       "short": "Bharat Fintech Summit",
       "hook": "Bank, NBFC and HFC leaders; 56 speakers",
-      "purpose": "Sell"
+      "purpose": "Sell",
+      "format": "Conference"
     },
     {
       "id": "bfsi-tech",
@@ -674,7 +682,8 @@
       "eventTypeNote": "Run by XhibitIQ, an events company, as a commercial summit with paid delegate passes, sponsors and awards.",
       "short": "BFSI Tech Summit",
       "hook": "12 speakers; free award nominations close 15 Jan",
-      "purpose": "Both"
+      "purpose": "Both",
+      "format": "Conference"
     },
     {
       "id": "rls",
@@ -728,7 +737,8 @@
       "eventTypeNote": "Flagship summit of the Retailers Association of India (RAI).",
       "short": "Retail Leadership Summit",
       "hook": "Electronics and large-format retailers",
-      "purpose": "Sell"
+      "purpose": "Sell",
+      "format": "Conference"
     },
     {
       "id": "dts-mumbai-2027",
@@ -794,7 +804,8 @@
         }
       ],
       "verified": "2026-12-14",
-      "isNew": true
+      "isNew": true,
+      "format": "Conference"
     },
     {
       "id": "ahci",
@@ -839,7 +850,8 @@
       "eventTypeNote": "Organised by FICCI with support from the health, commerce, tourism and Ayush ministries.",
       "short": "Advantage Healthcare India",
       "hook": "Hospitals and medical-travel facilitators",
-      "purpose": "Sell"
+      "purpose": "Sell",
+      "format": "Conference + Expo"
     },
     {
       "id": "wtm-spotlight-india-2027",
@@ -895,7 +907,8 @@
         }
       ],
       "verified": "2026-12-14",
-      "isNew": true
+      "isNew": true,
+      "format": "Expo"
     },
     {
       "id": "iisa",
@@ -980,7 +993,8 @@
       "eventTypeNote": "Run by Synnex Group, an events company, as an awards-led summit with sponsors and paid delegate passes.",
       "short": "India Insurance Summit",
       "hook": "Insurers, brokers and TPAs; 8 speakers out",
-      "purpose": "Both"
+      "purpose": "Both",
+      "format": "Conference"
     }
   ],
   "pageUrl": "https://acrossassist-marketing.github.io/events/"

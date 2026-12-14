@@ -256,7 +256,7 @@ details.box li{margin:3px 0}
       <button data-view="cal" aria-pressed="false"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>Calendar</button>
     </div>
     <select id="f-lob" aria-label="Business line"></select>
-    <select id="f-type" aria-label="Event type"></select>
+    <select id="f-type" aria-label="Format"></select>
     <select id="f-city" aria-label="City"></select>
     <select id="f-who" aria-label="Marked as interested by"></select>
     <span class="spacer"></span>
@@ -270,9 +270,9 @@ details.box li{margin:3px 0}
     <details><summary>How events are picked</summary>
       <ul>
         <li><b>Priority</b> depends mainly on who attends. High means buyers (insurers, banks, NBFCs, OEMs, retailers, travel firms, hospitals), a fit with a business line, and a senior audience.</li>
-        <li>Events tagged <b>Learn</b> (tech, AI, operations) are included only when the sessions match how Across Assist runs: AI in claims and customer service, contact centres, CRM, fraud and connected cars. Developer, coding and general tech events are left out.</li>
-        <li><b>Paid</b> events are run by media houses or events companies, so stage time and awards usually come with a sponsorship fee. <b>Industry body</b> events are run by associations or government. <b>Trade shows</b> are free to walk.</li>
-        <li><b>Star</b> an event to mark yourself as interested. Everyone with access sees who is interested in what. The weekly refresh checks any marked event first and in full.</li>
+        <li><b>Tech and AI</b> events are included only when the sessions match how Across Assist runs: AI in claims and customer service, contact centres, CRM, field service and connected cars. Developer, coding and general tech events are left out.</li>
+        <li><b>Conference</b> means talks and panels. <b>Expo</b> means an exhibition floor with stalls to walk. Open an event to see who organises it and what it costs.</li>
+        <li><b>Star</b> an event to mark yourself as interested. Everyone with access sees who is interested in what. The list is refreshed every Monday.</li>
         <li>A date with a <b>dashed outline marked "Expected"</b> comes from a listing or calendar, not the organiser's own event page. It may still change.</li>
       </ul>
     </details>
@@ -327,7 +327,8 @@ const ACT={Attend:['Attend',I.check],Speak:['Apply to speak',I.mic],'Award entry
 const DTYPE={Award:['Enter awards',I.award],Speak:['Apply to speak',I.mic],Register:['Early-bird ends',I.ticket],Sponsor:['Paid option',I.mega]};
 const FIT={Check:['Check eligibility','f-check',I.alert],Paid:['Usually paid','f-paid',I.rupee],Unlikely:['Unlikely for us','f-no',I.skip]};
 const fitChip=x=>{const f=FIT[x.fit];return f?`<span class="fchip ${f[1]}">${f[2]}${esc(f[0])}</span>`:''};
-const TYPE={'Paid media event':['Paid','c-paid',I.rupee],'Industry body':['Industry body','c-ind',I.build],'Trade show':['Trade show','',I.store]};
+const fmtOf=e=>e.format||(e.eventType==='Trade show'?'Expo':'Conference');
+const FMT={'Conference':['Conference',I.users,'Talks and panels'],'Expo':['Expo',I.store,'Exhibition floor with stalls'],'Conference + Expo':['Conference + Expo',I.store,'Talks plus an exhibition floor']};
 const MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
 const MONL=['January','February','March','April','May','June','July','August','September','October','November','December'];
 const RANK={High:0,Medium:1,Low:2};
@@ -354,7 +355,7 @@ try{F.view=localStorage.getItem('aa-ev-view')||'list'}catch(e){}
 const WIN=new Date(today.getFullYear(),today.getMonth()+4,today.getDate());
 const upcoming=()=>DATA.events.filter(e=>d(e.end)>=today&&d(e.start)<=WIN).sort((a,b)=>a.start.localeCompare(b.start)||RANK[a.relevance]-RANK[b.relevance]);
 const whoOk=e=>F.who==='all'||(F.who==='any'?isInt(e.id):F.who==='me'?mine(e.id):!!(MARKS[F.who]&&MARKS[F.who][e.id]));
-const visible=e=>whoOk(e)&&(F.lob==='All'||(e.lobs||[]).includes(F.lob))&&(F.type==='All'||e.eventType===F.type)&&(F.city==='All'||e.city===F.city);
+const visible=e=>whoOk(e)&&(F.lob==='All'||(e.lobs||[]).includes(F.lob))&&(F.type==='All'||fmtOf(e).includes(F.type))&&(F.city==='All'||e.city===F.city);
 const deadlines=(list,all0)=>{
   const all=list.flatMap(e=>(e.deadlines||[]).map(x=>({...x,ev:e}))).filter(x=>(!x.date||d(x.date)>=today));
   const dated=all.filter(x=>x.date).sort((a,b)=>a.date.localeCompare(b.date));
@@ -378,8 +379,7 @@ function tickets(){
 function chips(e,inDrawer){
   const out=[];
   if(!inDrawer&&isInt(e.id)&&e.isNew&&!DATA.events.every(x=>x.isNew))out.push(`<span class="chip c-upd">Updated this week</span>`);
-  if(e.purpose==='Learn'||e.purpose==='Both')out.push(`<span class="chip c-learn" title="Useful for learning: tech, AI, operations">${I.learn}${e.purpose==='Both'?'Sell + Learn':'Learn'}</span>`);
-  const t=TYPE[e.eventType];if(t)out.push(`<span class="chip ${t[1]}">${t[2]}${esc(t[0])}</span>`);
+  const t=FMT[fmtOf(e)];if(t)out.push(`<span class="chip" title="${esc(t[2])}">${t[1]}${esc(t[0])}</span>`);
   return out.join('');
 }
 
@@ -410,7 +410,7 @@ function planner(){
 function filters(){
   const opt=(arr,cur,all)=>arr.map(v=>`<option value="${esc(v)}"${v===cur?' selected':''}>${esc(v==='All'?all:v)}</option>`).join('');
   $('#f-lob').innerHTML=opt(['All',...new Set(DATA.events.flatMap(e=>e.lobs||[]))],F.lob,'All business lines');
-  $('#f-type').innerHTML=opt(['All','Paid media event','Industry body','Trade show'],F.type,'All event types');
+  $('#f-type').innerHTML=opt(['All','Conference','Expo'],F.type,'Conferences and expos').replace('>Conference<','>Conferences (talks and panels)<').replace('>Expo<','>Expos (exhibition floor)<');
   $('#f-city').innerHTML=opt(['All',...[...new Set(DATA.events.map(e=>e.city))].sort()],F.city,'All cities');
   if(dbOn){const ppl=Object.keys(MARKS).filter(u=>u!==ME&&Object.keys(MARKS[u]||{}).length);
     const o=[['all','All events'],['any','Marked by anyone'],['me','Marked by me'],...ppl.map(u=>[u,'Marked by '+fullNm(u)])];
@@ -455,13 +455,13 @@ function openEv(id,push){
   <div class="db">
     ${dl.length?`<div class="box next"><div class="lbl">${I.cal}Key dates and contacts</div><ul>${dl.map(x=>`<li><b>${x.date?esc(dm(x.date)):'Open'}</b><span>${esc(x.label)}${x.note?`<span class="nt">${esc(x.note)}</span>`:''}</span></li>`).join('')}</ul></div>`:''}
     ${(()=>{const c=calLinks(e);return `<div class="box calbox"><div class="lbl">${I.cal}Add to calendar</div><div class="calbtns"><a class="pri" href="${esc(c.outlook)}" target="_blank" rel="noopener">Outlook</a><a href="${esc(c.apple)}">Apple Calendar</a><a href="${esc(c.google)}" target="_blank" rel="noopener">Google Calendar</a></div><p>Adds an all-day entry with the event link and planner link.${c.tbc?' The date isn\u2019t confirmed yet, so the title says \u201cdate to confirm\u201d.':''} Apple Calendar opens the event on iPhone or Mac; tap Add.</p></div>`})()}
-    <div class="box"><p class="why">${esc(e.why)}</p>${e.eventType==='Paid media event'?`<div class="paid">${I.rupee}<span>Paid media event: stage time and awards usually come with sponsorship.</span></div>`:''}</div>
+    <div class="box"><p class="why">${esc(e.why)}</p>${e.eventType==='Paid media event'?`<div class="paid">${I.rupee}<span>Run by a media or events company: stage time and awards usually come with sponsorship.</span></div>`:''}</div>
     <div class="box facts">
       <div class="f">${I.cal}<div><small>${e.dateStatus==='To verify'?'When (expected)':'When'}</small>${esc(range(e))} ${esc(d(e.start).getFullYear())}${e.dateStatus==='To verify'?`<span class="tbc"><br>${esc(e.dateNote)}</span>`:''}</div></div>
       <div class="f">${I.pin}<div><small>Where</small>${esc(e.venue)}, ${esc(e.city)}</div></div>
       <div class="f">${I.users}<div><small>Who's there · ${esc(e.audience)}</small>${esc(e.audienceNote)}</div></div>
       <div class="f">${I.ticket}<div><small>Cost</small>${esc(e.price)}</div></div>
-      <div class="f">${I.org}<div><small>Organiser</small>${esc(e.organiser)}</div></div>
+      <div class="f">${I.org}<div><small>Organiser</small>${esc(e.organiser)}${e.eventTypeNote?`<span class="tbc"><br>${esc(e.eventTypeNote)}</span>`:''}</div></div>
       <div class="f">${I.ext}<div><small>Website</small>${url?`<a href="${esc(url)}" target="_blank" rel="noopener">${esc(url.replace(/^https?:\/\/(www\.)?/,'').replace(/\/.*$/,''))}</a>`:'Not listed'}</div></div>
     </div>
     ${coll('Agenda',ag.status,ag.topics||[],'Not out yet. Usually posted 2–3 weeks before; it will show here after the next Monday refresh.',(ag.topics||[]).length>0)}
@@ -486,7 +486,7 @@ function updateText(){
   const ints=up.filter(e=>isInt(e.id));
   if(ints.length){L.push('','Events the team is interested in:');ints.forEach(e=>L.push('• '+e.name+', '+(e.dateStatus==='To verify'?'expected ':'')+range(e)+', '+e.city+' ('+whoFor(e.id).map(u=>NAMES[u]||'Someone').join(', ')+'; agenda: '+((e.agenda&&e.agenda.status)||'unknown').toLowerCase()+')'))}
   const soon=up.filter(e=>e.relevance==='High'&&daysTo(e.start)<=45&&!isInt(e.id));
-  if(soon.length){L.push('','High-priority events in the next 6 weeks:');soon.forEach(e=>L.push('• '+e.name+', '+(e.dateStatus==='To verify'?'expected ':'')+range(e)+', '+e.city+(e.eventType==='Paid media event'?' (paid media event)':'')))}
+  if(soon.length){L.push('','High-priority events in the next 6 weeks:');soon.forEach(e=>L.push('• '+e.name+', '+(e.dateStatus==='To verify'?'expected ':'')+range(e)+', '+e.city+''))}
   const dl=deadlines(up).filter(x=>x.date).slice(0,3);
   if(dl.length){L.push('','Coming deadlines:');dl.forEach(x=>L.push('• '+fmt(x.date)+': '+x.label+' ('+x.ev.name+')'))}
   L.push('','Full planner: '+(DATA.pageUrl||''));
