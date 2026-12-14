@@ -205,16 +205,40 @@ details.box li{margin:3px 0}
 @media(max-width:700px){.star{top:8px;transform:none}.row{grid-template-columns:60px minmax(0,1fr)}.chips.rc{grid-column:2;justify-content:flex-start}.stats{gap:18px;width:100%}.legend{display:none}.logobar img{height:44px}.btn span.t{display:none}.facts{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:520px){.bar select{flex:1 1 40%}.tick{flex-basis:200px}}
 @media(prefers-reduced-motion:reduce){.drawer,.shade,.row,.tick{transition:none}}
+
+.hbtns{display:flex;gap:8px;align-items:center}
+.btn.sgn{border-color:var(--blue);color:var(--blue)}
+.btn.sgn span.t{display:inline!important}
+.signed .btn.sgn{border-color:#e1e6ec;color:#555f6d}
+.signhint{display:none;font-size:13px;color:var(--mute);margin:10px 0 0}
+.nodb .signhint{display:block}
+.hero .signhint{color:#cfe0fc}.hero .signhint button{color:#fff}
+.signhint button{background:none;border:0;padding:0;color:var(--blue-ink);font:inherit;font-weight:600;text-decoration:underline;cursor:pointer}
+.modal{position:fixed;inset:0;z-index:60;display:flex;align-items:center;justify-content:center;background:rgba(11,15,23,.45);padding:16px}
+.modal[hidden]{display:none}
+.mbox{background:var(--card);color:var(--ink);border-radius:16px;box-shadow:var(--sh-lg);width:100%;max-width:400px;padding:24px}
+.mbox h3{margin:0 0 6px;font-size:20px}
+.mbox p{margin:0 0 16px;color:var(--mute);font-size:14px;line-height:1.5}
+.mbox label{display:block;font-size:13px;font-weight:600;margin-bottom:6px}
+.mbox input{width:100%;box-sizing:border-box;font:inherit;font-size:16px;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+.mbox input:focus{outline:2px solid var(--blue);outline-offset:1px}
+.mbox .mact{display:flex;gap:8px;justify-content:flex-end;margin-top:16px}
+.mbox .mact button{font:inherit;font-weight:600;font-size:14px;border-radius:999px;padding:10px 18px;cursor:pointer;border:1px solid var(--line);background:transparent;color:var(--ink)}
+.mbox .mact button.pri{background:var(--blue);border-color:var(--blue);color:#fff}
+.mbox .mact button:disabled{opacity:.5;cursor:default}
+.mbox .merr{color:#c0392b;font-size:13px;margin:8px 0 0;min-height:1em}
+.mbox .mlink{background:none;border:0;padding:0;margin-top:10px;color:var(--blue-ink);font:inherit;font-size:13px;cursor:pointer;text-decoration:underline}
 </style>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
 <body class="nodb">
 <div class="logobar px"><div class="wrap">
   <img src="assets/logo-horizontal.png" alt="Across Assist: Trust, Care, Protect">
-  <button class="btn" id="copyb" title="Copy this week's update for WhatsApp or email"><svg class="i" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span class="t">Copy weekly update</span></button>
+  <div class="hbtns"><button class="btn sgn" id="signb" type="button"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg><span class="t" id="signt">Sign in</span></button><button class="btn" id="copyb" title="Copy this week's update for WhatsApp or email"><svg class="i" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span class="t">Copy weekly update</span></button></div>
 </div></div>
 
 <header class="hero px"><div class="wrap">
-  <div><h1>Industry events<button class="newb" id="newb" hidden></button></h1><p class="sub" id="sub">Pan-India · next 6 months</p></div>
+  <div><h1>Industry events<button class="newb" id="newb" hidden></button></h1><p class="sub" id="sub">Pan-India · next 6 months</p><p class="signhint"><button type="button">Sign in</button> with your Across Assist email to mark events and see who is interested.</p></div>
   <div class="stats" id="stats"></div>
 </div></header>
 
@@ -254,6 +278,18 @@ details.box li{margin:3px 0}
 
 <div class="shade" id="shade"></div>
 <aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="d-title" aria-hidden="true"></aside>
+<div class="modal" id="signm" hidden role="dialog" aria-modal="true" aria-labelledby="sm-t"><div class="mbox">
+  <div id="sm-1"><h3 id="sm-t">Sign in</h3><p>Use your Across Assist email. We'll email you a code. You only do this once on each device.</p>
+    <label for="sm-email">Office email</label><input id="sm-email" type="email" autocomplete="email" inputmode="email" placeholder="name@acrossassist.com">
+    <div class="merr" id="sm-e1"></div><div class="mact"><button type="button" data-close>Cancel</button><button type="button" class="pri" id="sm-send">Email me a code</button></div></div>
+  <div id="sm-2" hidden><h3>Enter your code</h3><p id="sm-sent">Check your inbox (and Junk) for an email from Across Assist Events.</p>
+    <label for="sm-code">Code</label><input id="sm-code" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="10" placeholder="123456">
+    <div class="merr" id="sm-e2"></div><button type="button" class="mlink" id="sm-back">Use a different email</button>
+    <div class="mact"><button type="button" data-close>Cancel</button><button type="button" class="pri" id="sm-verify">Sign in</button></div></div>
+  <div id="sm-3" hidden><h3>What's your name?</h3><p>This is how the team will see you when you mark an event.</p>
+    <label for="sm-name">Full name</label><input id="sm-name" type="text" autocomplete="name" placeholder="e.g. Neeraj Verma">
+    <div class="merr" id="sm-e3"></div><div class="mact"><button type="button" class="pri" id="sm-save">Continue</button></div></div>
+</div></div>
 <div class="toast" id="toast" role="status"></div>
 
 <script>
@@ -307,7 +343,7 @@ const isInt=id=>whoFor(id).length>0;
 const mine=id=>!!(ME&&MARKS[ME]&&MARKS[ME][id]);
 const nm=u=>u===ME?'You':((NAMES[u]||'').split(' ')[0]||'Someone');
 const fullNm=u=>u===ME?'You':(NAMES[u]||'Someone');
-const whoText=id=>{const w=whoFor(id).sort((a,b)=>(a===ME?-1:b===ME?1:0));if(!w.length)return '';const n=w.map(nm);return (n.length<=2?n.join(' and '):n.slice(0,2).join(', ')+' and '+(n.length-2)+' more')+' interested'};
+const whoText=id=>{const w=whoFor(id).sort((a,b)=>(a===ME?-1:b===ME?1:0));if(!w.length)return '';const n=w.map(nm);return (n.length<=2?n.join(' and '):n.slice(0,2).join(', ')+' and '+(n.length-2)+' more')+(n.length===1&&w[0]===ME?' are interested':n.length===1?' is interested':' are interested')};
 try{F.view=localStorage.getItem('aa-ev-view')||'list'}catch(e){}
 
 const upcoming=()=>DATA.events.filter(e=>d(e.end)>=today).sort((a,b)=>a.start.localeCompare(b.start)||RANK[a.relevance]-RANK[b.relevance]);
@@ -467,42 +503,95 @@ function renderFresh(){
   box.innerHTML=`<span class="fi">${I.star}</span><div class="fb"><div class="ft">${PREVSEEN?'New since you last looked':'Recent interest from the team'}</div><div class="fl">${show.map(x=>`<button data-id="${esc(x.e.id)}"><b>${esc(nm(x.u))}</b> marked ${esc(short(x.e))}</button>`).join('')}${it.length>5?`<span class="fm">and ${it.length-5} more</span>`:''}</div></div><button class="fx" id="fresh-x" aria-label="Dismiss">Got it</button>`;
   box.hidden=false;
 }
-async function saveMine(events){
-  if(!DB||!ME)throw new Error('no db');
-  await DB.doc('marks/'+ME).set({events:events,seen:MYSEEN||new Date().toISOString()});
+const SB_URL='https://cujbtmtkbcyvkqzzbfvx.supabase.co',SB_KEY='sb_publishable_E8m0l5I3nB0xujsl-Ruvbw_JrzBS0n9',DOMAIN='@acrossassist.com';
+let SB=null,CH=null,PEND_EMAIL='';
+const isOffice=e=>String(e||'').trim().toLowerCase().endsWith(DOMAIN);
+async function loadAll(){
+  const [mk,pf]=await Promise.all([SB.from('marks').select('user_id,event_id,marked_at'),SB.from('profiles').select('id,name,last_seen')]);
+  if(mk.error||pf.error)throw (mk.error||pf.error);
+  const m={};(mk.data||[]).forEach(r=>{(m[r.user_id]=m[r.user_id]||{})[r.event_id]=r.marked_at});
+  const n={},seen={};(pf.data||[]).forEach(r=>{n[r.id]=r.name||'';seen[r.id]=r.last_seen});
+  return {m,n,seen};
+}
+async function refreshMarks(live){
+  let r;try{r=await loadAll()}catch(x){return}
+  const old=MARKS;MARKS=r.m;NAMES=r.n;
+  if(FIRST){FIRST=false;let ls=null;try{ls=localStorage.getItem('aa-ev-seen')}catch(x){}
+    PREVSEEN=(ME&&r.seen[ME])||ls||null;MYSEEN=new Date().toISOString();
+    setTimeout(async()=>{try{localStorage.setItem('aa-ev-seen',MYSEEN)}catch(x){}try{await SB.from('profiles').update({last_seen:MYSEEN}).eq('id',ME)}catch(x){}},3000);
+  }else if(live){const fresh=[];Object.keys(MARKS).forEach(u=>{if(u===ME)return;Object.keys(MARKS[u]).forEach(id=>{if(!(old[u]&&old[u][id]))fresh.push([u,id])})});LIVE=fresh}
+  if(DATA)render();
+  if(LIVE.length&&DATA){const [u,id]=LIVE[0];const e=DATA.events.find(x=>x.id===id);if(e)toast((NAMES[u]||'Someone').split(' ')[0]+' just marked '+short(e)+(LIVE.length>1?' (+'+(LIVE.length-1)+' more)':''));LIVE=[];}
+}
+async function startSession(user){
+  if(!user||!isOffice(user.email)){ME=null;dbOn=false;document.body.classList.add('nodb');document.body.classList.remove('signed');$('#signt').textContent='Sign in';return}
+  ME=user.id;
+  const {data:prof}=await SB.from('profiles').select('name').eq('id',ME).maybeSingle();
+  if(!prof||!prof.name){openSign(3);return}
+  dbOn=true;document.body.classList.remove('nodb');document.body.classList.add('signed');
+  $('#signt').textContent=(prof.name.split(' ')[0]||'Signed in');$('#signb').title='Signed in as '+user.email+'. Tap to sign out.';
+  await refreshMarks(false);
+  if(!CH){let tm=null;CH=SB.channel('marks-live').on('postgres_changes',{event:'*',schema:'public',table:'marks'},()=>{clearTimeout(tm);tm=setTimeout(()=>refreshMarks(true),400)}).on('postgres_changes',{event:'*',schema:'public',table:'profiles'},()=>{clearTimeout(tm);tm=setTimeout(()=>refreshMarks(false),400)}).subscribe()}
 }
 async function toggleInt(id){
-  if(!DB||!ME){toast('Sign in to Claude to mark events');return}
+  if(!SB||!ME||!dbOn){openSign(1);return}
   const prev=Object.assign({},MARKS[ME]||{});const next=Object.assign({},prev);
   const was=!!next[id];if(was)delete next[id];else next[id]=new Date().toISOString();
   MARKS[ME]=next;render();
-  try{await saveMine(next);toast(was?'Removed your interest':'Marked as interested. Everyone can see it.')}
-  catch(x){MARKS[ME]=prev;render();toast('Couldn\u2019t save. Ask Shantanu for \u201cCan edit\u201d access.')}
+  const q=was?SB.from('marks').delete().eq('user_id',ME).eq('event_id',id):SB.from('marks').insert({user_id:ME,event_id:id});
+  const {error}=await q;
+  if(error){MARKS[ME]=prev;render();toast('Couldn’t save. Check your connection and try again.')}
+  else toast(was?'Removed your interest':'Marked as interested. Everyone can see it.');
 }
+function openSign(step){
+  const m=$('#signm');m.hidden=false;[1,2,3].forEach(i=>$('#sm-'+i).hidden=i!==step);['#sm-e1','#sm-e2','#sm-e3'].forEach(x=>$(x).textContent='');
+  setTimeout(()=>{const f={1:'#sm-email',2:'#sm-code',3:'#sm-name'}[step];$(f)&&$(f).focus()},50);
+}
+function closeSign(){$('#signm').hidden=true}
+async function sendCode(){
+  const email=$('#sm-email').value.trim().toLowerCase();const err=$('#sm-e1');err.textContent='';
+  if(!isOffice(email)){err.textContent='Please use your '+DOMAIN+' email.';return}
+  const b=$('#sm-send');b.disabled=true;b.textContent='Sending…';
+  const {error}=await SB.auth.signInWithOtp({email,options:{shouldCreateUser:true}});
+  b.disabled=false;b.textContent='Email me a code';
+  if(error){err.textContent=/rate|seconds/i.test(error.message)?'Too many tries. Wait a minute and try again.':/database|saving new user/i.test(error.message)?'Only Across Assist emails can sign in.':'Couldn’t send the code. Try again.';return}
+  PEND_EMAIL=email;$('#sm-sent').textContent='We sent a code to '+email+'. Check your inbox (and Junk) for an email from Across Assist Events.';$('#sm-code').value='';openSign(2);
+}
+async function verifyCode(){
+  const token=$('#sm-code').value.replace(/\s/g,'');const err=$('#sm-e2');err.textContent='';
+  if(!/^\d{6,10}$/.test(token)){err.textContent='Enter the code from the email.';return}
+  const b=$('#sm-verify');b.disabled=true;b.textContent='Checking…';
+  const {data,error}=await SB.auth.verifyOtp({email:PEND_EMAIL,token,type:'email'});
+  b.disabled=false;b.textContent='Sign in';
+  if(error){err.textContent='That code didn’t work or has expired. Try again or ask for a new one.';return}
+  closeSign();await startSession(data.user);
+}
+async function saveName(){
+  const name=$('#sm-name').value.trim().replace(/\s+/g,' ');const err=$('#sm-e3');
+  if(name.length<2){err.textContent='Please enter your name.';return}
+  const {error}=await SB.from('profiles').upsert({id:ME,name:name.slice(0,60)});
+  if(error){err.textContent='Couldn’t save. Try again.';return}
+  closeSign();const {data}=await SB.auth.getUser();await startSession(data.user);toast('Welcome, '+name.split(' ')[0]+'. Tap the star on any event to mark interest.');
+}
+async function signOut(){if(!confirm('Sign out on this device?'))return;await SB.auth.signOut();if(CH){SB.removeChannel(CH);CH=null}ME=null;MARKS={};NAMES={};FIRST=true;startSession(null);render()}
 async function initDb(){
-  const cl=window.claude;if(!cl||!cl.use){document.body.classList.add('nodb');return}
-  try{USER=await cl.use('user');DB=await cl.use('db')}catch(x){DB=null}
-  if(!DB){document.body.classList.add('nodb');return}
-  try{ME=USER?await USER.id():null}catch(x){ME=null}
-  dbOn=true;document.body.classList.remove('nodb');
-  const timer=setTimeout(()=>{if(!loaded)toast('Interested marks are taking a while to load')},10000);let loaded=false;
-  try{DB.collection('marks').onSnapshot(async snap=>{loaded=true;clearTimeout(timer);const m={};const docs=(snap&&snap.docs)||snap||[];
-    const seen={};docs.forEach(dc=>{const v=typeof dc.data==='function'?dc.data():dc.data;m[dc.id]=(v&&v.events)||{};seen[dc.id]=v&&v.seen});
-    const old=MARKS;MARKS=m;
-    if(FIRST){FIRST=false;let ls=null;try{ls=localStorage.getItem('aa-ev-seen')}catch(x){}
-      PREVSEEN=(ME&&seen[ME])||ls||null;MYSEEN=new Date().toISOString();
-      setTimeout(async()=>{try{localStorage.setItem('aa-ev-seen',MYSEEN)}catch(x){}try{if(ME)await saveMine(MARKS[ME]||{})}catch(x){}},3000);
-    }else{const fresh=[];Object.keys(m).forEach(u=>{if(u===ME)return;Object.keys(m[u]).forEach(id=>{if(!(old[u]&&old[u][id]))fresh.push([u,id])})});
-      LIVE=fresh;}
-    try{const ids=Object.keys(m).concat(ME?[ME]:[]);if(USER&&ids.length){const ps=await USER.profiles(ids);ids.forEach(u=>{NAMES[u]=(ps&&ps[u]&&ps[u].name)||''})}}catch(x){}
-    if(DATA)render();
-    if(LIVE.length&&DATA){const [u,id]=LIVE[0];const e=DATA.events.find(x=>x.id===id);if(e)toast((NAMES[u]||'Someone').split(' ')[0]+' just marked '+short(e)+(LIVE.length>1?' (+'+(LIVE.length-1)+' more)':''));LIVE=[];}
-    },()=>{clearTimeout(timer)})}catch(x){}
+  if(!window.supabase||!window.supabase.createClient){document.body.classList.add('nodb');$('#signb').hidden=true;return}
+  SB=window.supabase.createClient(SB_URL,SB_KEY,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:false}});
+  const {data}=await SB.auth.getSession();
+  await startSession(data&&data.session&&data.session.user);
+  SB.auth.onAuthStateChange((ev,sess)=>{if(ev==='SIGNED_OUT')startSession(null)});
 }
 let tt;
 function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),3200)}
 
 document.addEventListener('click',ev=>{
+  if(ev.target.closest('#signb')){if(ME&&dbOn)signOut();else openSign(1);return}
+  if(ev.target.closest('[data-close]')){closeSign();return}
+  if(ev.target.closest('#sm-send')){sendCode();return}
+  if(ev.target.closest('#sm-verify')){verifyCode();return}
+  if(ev.target.closest('#sm-save')){saveName();return}
+  if(ev.target.closest('#sm-back')){openSign(1);return}
+  if(ev.target.closest('.signhint button')){openSign(1);return}
   if(ev.target.closest('#copyb')){
     if(!DATA)return;const t=updateText();
     const fail=()=>{$('#copytext').value=t;$('#copybox').hidden=false;$('#copytext').focus();$('#copytext').select();toast('Select the text and copy it')};
@@ -532,6 +621,7 @@ fetch('events.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw new Error(r.stat
   initDb().then(()=>{if(DATA)render()});
 }).catch(()=>{$('#v-list').innerHTML='<p class="none">The event list didn’t load. Refresh the page.</p>'});
 }
+document.addEventListener('keydown',ev=>{if(ev.key!=='Enter'||$('#signm').hidden)return;const t=ev.target&&ev.target.id;if(t==='sm-email')sendCode();else if(t==='sm-code')verifyCode();else if(t==='sm-name')saveName()});
 </script>
 </body>
 </html>
