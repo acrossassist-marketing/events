@@ -1,0 +1,19 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Across Assist//Industry Events//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:otm@acrossassist-events
+DTSTAMP:20261214T072036Z
+DTSTART;VALUE=DATE:20270201
+DTEND;VALUE=DATE:20270204
+SUMMARY:OTM Mumbai 2027
+LOCATION:Jio World Convention Centre\, BKC\, Mumbai
+DESCRIPTION:Outbound travel trade show in Mumbai\nEvent site: https://www
+ .otm.co.in/\nPlanner: https://acrossassist-marketing.github.io/events/#ot
+ m
+URL:https://www.otm.co.in/
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR

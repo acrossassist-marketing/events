@@ -1,0 +1,859 @@
+{
+  "updated": "2026-12-09",
+  "edition": 2,
+  "changes": [
+    {
+      "date": "2026-12-09",
+      "text": "Removed 5 events that fail the three-question test: South India Fintech Fest, India Digital Summit, BFSI Fraud Summit, Fintech India Expo, IBEX India."
+    }
+  ],
+  "events": [
+    {
+      "id": "et-bfsi-leadership",
+      "name": "ET Edge BFSI Leadership Summit 2026 (2nd edition)",
+      "start": "2026-12-08",
+      "end": "2026-12-08",
+      "city": "Mumbai",
+      "venue": "Venue not yet announced",
+      "organiser": "ET Edge / ET NOW",
+      "url": "https://et-edge.com/conferences/bfsi-leadership/",
+      "category": "BFSI & lending",
+      "lobs": [
+        "BFSI partnerships"
+      ],
+      "audience": "Buyers",
+      "audienceNote": "Bank, NBFC and financial services CXOs",
+      "relevance": "Medium",
+      "why": "Bank and NBFC leaders attend, the lenders that attach value-added services to loans and cards. Past editions have focused on macro and regulatory topics.",
+      "agenda": {
+        "status": "Not yet published",
+        "topics": []
+      },
+      "speakers": [],
+      "sponsors": [],
+      "deadlines": [
+        {
+          "label": "Register interest via ET Edge enquiry form",
+          "date": "2026-12-08",
+          "type": "Register",
+          "note": "No pass price published."
+        }
+      ],
+      "price": "Not listed",
+      "dateStatus": "To verify",
+      "dateNote": "8 Dec 2026 is on ET Edge's events calendar; the event page (2nd edition) loads no date, venue, agenda or speakers.",
+      "sources": [
+        {
+          "label": "Event page",
+          "url": "https://et-edge.com/conferences/bfsi-leadership/"
+        },
+        {
+          "label": "ET Edge events calendar",
+          "url": "https://et-edge.com/large-scale-meetings/"
+        },
+        {
+          "label": "Register interest",
+          "url": "https://et-edge.com/conferences/bfsi-leadership/enquire-now/"
+        }
+      ],
+      "verified": "2026-12-07",
+      "isNew": false,
+      "eventType": "Paid media event",
+      "eventTypeNote": "Run by a media house as a commercial property. Speaking slots, panels and awards at these events are usually tied to sponsorship packages.",
+      "short": "ET NOW BFSI Leadership",
+      "hook": "Bank and NBFC CXOs; agenda and venue unpublished",
+      "purpose": "Sell"
+    },
+    {
+      "id": "et-insurance",
+      "name": "ET Edge Insurance Summit & Awards 2026",
+      "start": "2026-12-17",
+      "end": "2026-12-17",
+      "city": "Mumbai",
+      "venue": "Venue not yet announced",
+      "organiser": "ET Edge",
+      "url": "https://et-edge.com/conferences/insurance/",
+      "category": "Insurance",
+      "lobs": [
+        "Insurance partners",
+        "Roadside assistance",
+        "Mobile & appliances",
+        "Travel & medical"
+      ],
+      "audience": "Buyers",
+      "audienceNote": "Insurance CXOs, regulators and insurtech leaders",
+      "relevance": "High",
+      "why": "Insurer CXOs attend, the buyers of embedded assistance such as RSA, extended warranty and travel assistance. This year's theme, 'Insurance for All by 2047', is about reach and distribution.",
+      "agenda": {
+        "status": "Not yet published",
+        "topics": [
+          "Theme: The road to Insurance for All by 2047"
+        ]
+      },
+      "speakers": [],
+      "sponsors": [],
+      "deadlines": [],
+      "price": "Not listed",
+      "dateStatus": "To verify",
+      "dateNote": "17 Dec 2026 comes from ET Edge's events calendar; the event page itself gives no date yet.",
+      "sources": [
+        {
+          "label": "Event page",
+          "url": "https://et-edge.com/conferences/insurance/"
+        },
+        {
+          "label": "ET Edge events calendar",
+          "url": "https://et-edge.com/large-scale-meetings/"
+        }
+      ],
+      "verified": "2026-12-07",
+      "isNew": false,
+      "eventType": "Paid media event",
+      "eventTypeNote": "Run by a media house as a commercial property. Speaking slots, panels and awards at these events are usually tied to sponsorship packages.",
+      "short": "ET Insurance Summit",
+      "hook": "Insurer CXOs in Mumbai",
+      "purpose": "Sell"
+    },
+    {
+      "id": "iijs-signature-2027",
+      "name": "IIJS Bharat Signature 2027",
+      "short": "IIJS Signature",
+      "hook": "Jewellery retailers from across India",
+      "start": "2027-01-07",
+      "end": "2027-01-11",
+      "city": "Mumbai",
+      "venue": "Jio World Convention Centre (7–10 Jan) and Bombay Exhibition Centre, Goregaon (8–11 Jan)",
+      "organiser": "Gem & Jewellery Export Promotion Council (GJEPC)",
+      "url": "https://gjepc.org/iijs-signature/show-details.php",
+      "category": "Gold & jewellery",
+      "lobs": [
+        "Jewellery"
+      ],
+      "audience": "Buyers",
+      "audienceNote": "25,000+ expected trade visitors: jewellery retailers and manufacturers from 800+ Indian cities",
+      "relevance": "High",
+      "why": "Jewellery retailers and manufacturers from 800+ Indian cities attend, the trade linked to jewellery assistance. It is a trade-buying show, built around the exhibition floor rather than sessions. Visitor registration is aimed at the jewellery trade.",
+      "agenda": {
+        "status": "Partially published",
+        "topics": [
+          "Innov8 Talks seminars",
+          "Networking Night",
+          "IGJME Bharat machinery show at BEC"
+        ]
+      },
+      "speakers": [],
+      "sponsors": [
+        "Supported by Ministry of Commerce and Industry"
+      ],
+      "deadlines": [
+        {
+          "label": "Domestic visitor registration on the show site",
+          "date": "",
+          "type": "Register",
+          "note": "Visitor passes are aimed at the jewellery trade. GJEPC helpline: 1800-103-4353."
+        },
+        {
+          "label": "Sponsorship opportunities circular",
+          "date": "",
+          "type": "Sponsor",
+          "note": ""
+        }
+      ],
+      "price": "Domestic visitor fee not stated; international registration free",
+      "dateStatus": "Confirmed",
+      "dateNote": "Confirmed on GJEPC's show page.",
+      "sources": [
+        {
+          "label": "GJEPC show details",
+          "url": "https://gjepc.org/iijs-signature/show-details.php"
+        }
+      ],
+      "verified": "2026-12-07",
+      "isNew": true,
+      "eventType": "Industry body",
+      "eventTypeNote": "Organised by GJEPC, the government-backed export promotion council for gems and jewellery.",
+      "purpose": "Sell"
+    },
+    {
+      "id": "india-rendezvous",
+      "name": "20th India Rendezvous 2027",
+      "start": "2027-01-18",
+      "end": "2027-01-21",
+      "city": "Mumbai",
+      "venue": "JW Marriott Mumbai Juhu",
+      "organiser": "Asia Insurance Review with GIC Re",
+      "url": "https://www.asiainsurancereview.com/Events/Home/Asia/airindiarend2027",
+      "category": "Insurance",
+      "lobs": [
+        "Insurance partners"
+      ],
+      "audience": "Mixed",
+      "audienceNote": "Senior insurance and reinsurance leaders; includes the IFSCA-IRDAI-GIFT City Global Reinsurance Summit",
+      "relevance": "Medium",
+      "why": "The programme leans towards reinsurance. General insurer heads also attend, and Bajaj General is a sponsor. It runs over four days and is the 20th edition.",
+      "agenda": {
+        "status": "Partially published",
+        "topics": [
+          "Theme: Twenty Years On, Reimagining the Future of Indian Insurance",
+          "Reinsurance capacity and GIFT IFSC as a hub",
+          "Parametric and catastrophe solutions",
+          "Climate, cyber and geopolitical risks",
+          "AI in underwriting and claims",
+          "Capital efficiency"
+        ]
+      },
+      "speakers": [],
+      "sponsors": [
+        "J.B. Boda (Platinum)",
+        "Santam (Gold)",
+        "Bajaj General",
+        "Guarant",
+        "Niyam",
+        "3DI Broker",
+        "Protection Re",
+        "ACE Insurance Brokers",
+        "Sidra Re",
+        "JBA Risk",
+        "Kshema (Tabletop)",
+        "Supported by: FAIR, GIFT City, IFSCA, IRDAI"
+      ],
+      "deadlines": [
+        {
+          "label": "Early-bird registration closes",
+          "date": "2026-12-31",
+          "type": "Register",
+          "note": "Fee not published on the event page."
+        },
+        {
+          "label": "Speaking enquiries: speakers@asiainsurancereview.com",
+          "date": "",
+          "type": "Speak",
+          "note": ""
+        }
+      ],
+      "price": "Not listed (early-bird until 31 Dec)",
+      "dateStatus": "Confirmed",
+      "dateNote": "Confirmed on the organiser's event page.",
+      "sources": [
+        {
+          "label": "Event page",
+          "url": "https://www.asiainsurancereview.com/Events/Home/Asia/airindiarend2027"
+        }
+      ],
+      "verified": "2026-12-07",
+      "isNew": true,
+      "eventType": "Industry body",
+      "eventTypeNote": "Co-organised with GIC Re (the national reinsurer) and supported by IRDAI, IFSCA and GIFT City. Organised by a trade publication, so sponsorship tiers exist, but the programme is industry-led.",
+      "short": "India Rendezvous",
+      "hook": "Insurer and reinsurer leaders; early-bird ends 31 Dec",
+      "purpose": "Sell"
+    },
+    {
+      "id": "satte",
+      "name": "SATTE 2027",
+      "start": "2027-01-19",
+      "end": "2027-01-21",
+      "city": "New Delhi",
+      "venue": "Yashobhoomi (IICC), Dwarka",
+      "organiser": "Informa Markets",
+      "url": "https://satte.in/",
+      "category": "Travel",
+      "lobs": [
+        "Travel & medical"
+      ],
+      "audience": "Buyers",
+      "audienceNote": "Tour operators, travel agents, OTAs, hotels, tourism boards; 1,500+ buyers",
+      "relevance": "High",
+      "why": "India's largest travel trade show, held in Delhi. Travel agents, tour operators and OTAs attend, the distribution side of travel and medical assistance.",
+      "agenda": {
+        "status": "Not yet published",
+        "topics": [
+          "Conference, SATTE Awards and hosted buyer programme run alongside the exhibition",
+          "ATITHI 2027 reverse buyer-seller meet co-located"
+        ]
+      },
+      "speakers": [],
+      "sponsors": [],
+      "deadlines": [
+        {
+          "label": "Sponsorship packages from ₹2 lakh to ₹19.5 lakh + tax",
+          "date": "",
+          "type": "Sponsor",
+          "note": ""
+        }
+      ],
+      "price": "Trade visitor registration on satte.in",
+      "dateStatus": "Confirmed",
+      "dateNote": "19–21 Jan 2027 is printed on the organiser's 2027 sponsorship brochure.",
+      "sources": [
+        {
+          "label": "SATTE 2027 sponsorship brochure",
+          "url": "https://satte.in/images/Satte%202027_Sponsorship_Brochure_Digital.pdf"
+        },
+        {
+          "label": "satte.in",
+          "url": "https://satte.in/"
+        }
+      ],
+      "verified": "2026-12-07",
+      "isNew": false,
+      "eventType": "Trade show",
+      "eventTypeNote": "Commercial exhibition (Informa). Free for trade visitors; you pay only to exhibit or sponsor.",
+      "short": "SATTE",
+      "hook": "Travel agents and tour operators, in Delhi",
+      "purpose": "Sell"
+    },
+    {
+      "id": "otm",
+      "name": "OTM Mumbai 2027",
+      "start": "2027-02-01",
+      "end": "2027-02-03",
+      "city": "Mumbai",
+      "venue": "Jio World Convention Centre, BKC",
+      "organiser": "Fairfest Media",
+      "url": "https://www.otm.co.in/",
+      "category": "Travel",
+      "lobs": [
+        "Travel & medical"
+      ],
+      "audience": "Buyers",
+      "audienceNote": "Outbound tour operators, corporate travel buyers, MICE planners; 50,000+ trade visitors in 2026",
+      "relevance": "High",
+      "why": "The main outbound travel trade show, the market for international travel assistance. Corporate travel buyers and MICE planners also attend.",
+      "agenda": {
+        "status": "Not yet published",
+        "topics": [
+          "OTM Forum (conference) runs alongside; sessions not yet listed"
+        ]
+      },
+      "speakers": [],
+      "sponsors": [],
+      "deadlines": [],
+      "price": "Trade-only; register on otm.co.in",
+      "dateStatus": "Confirmed",
+      "dateNote": "Confirmed on the organiser's site.",
+      "sources": [
+        {
+          "label": "otm.co.in",
+          "url": "https://www.otm.co.in/"
+        }
+      ],
+      "verified": "2026-12-07",
+      "isNew": false,
+      "eventType": "Trade show",
+      "eventTypeNote": "Commercial exhibition (Fairfest). Free for trade visitors; you pay only to exhibit or sponsor.",
+      "short": "OTM Mumbai",
+      "hook": "Outbound travel trade show in Mumbai",
+      "purpose": "Sell"
+    },
+    {
+      "id": "bmge",
+      "name": "Bharat Mobility Global Expo 2027",
+      "start": "2027-02-04",
+      "end": "2027-02-09",
+      "city": "New Delhi",
+      "venue": "Bharat Mandapam and Yashobhoomi, Dwarka",
+      "organiser": "Supported by Ministry of Commerce & Industry",
+      "url": "https://www.bharat-mobility.com/",
+      "category": "Auto",
+      "lobs": [
+        "Roadside assistance"
+      ],
+      "audience": "Buyers",
+      "audienceNote": "1,750+ exhibitors and 44 OEMs; includes Auto Expo – The Motor Show and the Components & Technology Show",
+      "relevance": "High",
+      "why": "Car and two-wheeler OEMs exhibit together in Delhi, with SIAM and ACMA running the shows. RSA and extended warranty are sold through OEMs and dealers. Business days include a Dealers' Day on 5 Feb.",
+      "agenda": {
+        "status": "Partially published",
+        "topics": [
+          "Media Day 4 Feb; Media + Dealers' Day 5 Feb",
+          "Auto Expo – The Motor Show, Tyre, Battery, Cycle shows, Mobility Tech Pavilion (Bharat Mandapam, 4–9 Feb)",
+          "Components & Technology Show, Metro, Construction Equipment, Air Mobility expos (Yashobhoomi, 4–7 Feb)",
+          "Leadership conference in the Mobility Tech Pavilion; one-day Metro conference"
+        ]
+      },
+      "speakers": [],
+      "sponsors": [
+        "Organising partners: SIAM, ACMA, ICEMA, ATMA, IESA, nasscom, Indian Steel Association, TMA, CII",
+        "Coordinating agency: EEPC India; knowledge partner: PwC",
+        "Supporting: Startup India, IBEF; partner state: Bihar; MapmyIndia"
+      ],
+      "deadlines": [
+        {
+          "label": "Visitor registration open (Register to Visit)",
+          "date": "",
+          "type": "Register",
+          "note": "Dealers' Day is 5 Feb."
+        }
+      ],
+      "price": "Not listed; visitor registration on bharat-mobility.com",
+      "dateStatus": "Confirmed",
+      "dateNote": "Confirmed on the organiser's site.",
+      "sources": [
+        {
+          "label": "bharat-mobility.com",
+          "url": "https://www.bharat-mobility.com/"
+        },
+        {
+          "label": "Autocar Professional, 11 Nov 2026",
+          "url": "https://www.autocarpro.in/news/bharat-mobility-global-expo-2027-to-be-held-from-4-to-9-february-in-new-delhi-135847"
+        }
+      ],
+      "verified": "2026-12-07",
+      "isNew": true,
+      "eventType": "Industry body",
+      "eventTypeNote": "Government-backed expo supported by the Ministry of Commerce & Industry, with industry associations running the individual shows.",
+      "short": "Bharat Mobility Expo",
+      "hook": "Car and two-wheeler OEMs; Dealers' Day 5 Feb",
+      "purpose": "Sell"
+    },
+    {
+      "id": "bfs",
+      "name": "Bharat Fintech Summit 2027",
+      "start": "2027-02-10",
+      "end": "2027-02-11",
+      "city": "Mumbai",
+      "venue": "JW Marriott Mumbai Sahar (per earlier listing; the 2027 page doesn't name it)",
+      "organiser": "The Digital Fifth",
+      "url": "https://bharatfintechsummit.com/",
+      "category": "Fintech & lending",
+      "lobs": [
+        "BFSI partnerships"
+      ],
+      "audience": "Buyers",
+      "audienceNote": "Bank, NBFC and HFC leaders, fintech founders; 54 speakers named so far for 2027",
+      "relevance": "High",
+      "why": "Lenders such as HDB Financial, Shriram, Tata Capital, L&T Finance, SBI and Axis are in the room. Non-lender speakers (Perfios, Zaggle, Infosys Finacle) are vendors, typically paying partners. 10+ paid product launches ran in 2026.",
+      "agenda": {
+        "status": "Not yet published",
+        "topics": [
+          "Digital lending, payments, AI and financial inclusion (from organiser listings)"
+        ]
+      },
+      "speakers": [
+        "Noopur Chaturvedi, NPCI Bharat Billpay",
+        "Lalitha Nataraj, NPCI BHIM Services",
+        "Nitin Chugh, Perfios",
+        "Raj P. Narayanam, Zaggle",
+        "GPJ Gupta, Aditya Birla Capital",
+        "Ajay Rajan, Protean eGov Technologies",
+        "Ramesh Narayanaswamy, Hinduja Group",
+        "LVLN Murty, Dvara KGFS",
+        "Jimmie Mwangi, Diamond Trust Bank",
+        "Laks Duraiswamy, Sundaram Home Finance",
+        "Mathew Panat, HDB Financial Services",
+        "Kunal Kathpal, Hinduja Leyland Finance",
+        "Ajay Thomas John, Shriram Capital",
+        "Sudheer Warrier, Sundaram Finance",
+        "Shallu Kaushik, Tata Capital",
+        "Priyam Alok, Saraswat Bank",
+        "Mahesh Parasuraman, Amicus Capital Partners",
+        "Manish Kothari, Kotak Mahindra Bank",
+        "Praveena Rai, Multi Commodity Exchange of India",
+        "Navin Chandani, Equifax",
+        "Deepak Sharma, Venture Studios",
+        "Ashish Singhal, IBDIC",
+        "Manish Kumar Gupta, L&T Finance",
+        "Sony A, South Indian Bank",
+        "Anirban Mukherjee, PayU",
+        "Balaji Rajagopalan, State Bank of India",
+        "Sasidhar Vavilala, Suryoday Small Finance Bank",
+        "George K John, ESAF Small Finance Bank",
+        "Vijayendra Sharma, CSB Bank",
+        "Naveen Chaluvadi, Yes Bank",
+        "Pankaj Gupta, Ujjivan Small Finance Bank",
+        "Sayali Karanjkar, Lenskart",
+        "Dominic Vijay Kumar, Namdev Finvest",
+        "Indraneel Pandit, Federal Bank",
+        "Presha Paragash, Credit Saison India",
+        "Karan Sapra, Google",
+        "Rakesh Bhatt, Rahi Platform Technologies",
+        "Rajesh Choudhary, CSB Bank",
+        "Shachindra Nath, UGRO Capital",
+        "Ramesh Aithal, L&T Finance",
+        "Shalini Warrier, Gosree Finance",
+        "Ashish Gupta, Auxilo Finserve",
+        "Sriram Kanuri, Arteria Technologies",
+        "Puneet Chhahira, Infosys Finacle / Edgeverve",
+        "Suchindran V. G., Nestavia Home Finance",
+        "Sudipto Nag, Axis Bank",
+        "Ramaswamy Subramanian, Dvara KGFS",
+        "Vikram Chachra, 8i Ventures",
+        "Pinaki Halder, Bandhan Bank",
+        "Mahesh Ramamoorthy, Yes Bank",
+        "Gokul Rajan, Hinduja Leyland Finance",
+        "Chandrasekaran M, IDBI Bank",
+        "Vinod Kumar, Shriram Finance",
+        "Manu MS, Manappuram Home Finance"
+      ],
+      "sponsors": [
+        "Exhibitors so far: Mobileware Technologies, Bundesanzeiger Verlag",
+        "Investors: 8i Ventures, Cedar Hill Capital, Equanimity Investments, IIFL Capital, Nueva Capital, 4U Venture Partners, Trifecta Capital"
+      ],
+      "deadlines": [
+        {
+          "label": "Product-launch or partner stage slots: sreekant@thedigitalfifth.com",
+          "date": "",
+          "type": "Sponsor",
+          "note": "10+ product launches ran in 2026."
+        }
+      ],
+      "price": "Not listed on the site; earlier listings showed about ₹6,000 per pass",
+      "dateStatus": "Confirmed",
+      "dateNote": "Confirmed on the organiser's site.",
+      "sources": [
+        {
+          "label": "bharatfintechsummit.com",
+          "url": "https://bharatfintechsummit.com/"
+        }
+      ],
+      "verified": "2026-12-07",
+      "isNew": false,
+      "eventType": "Paid media event",
+      "eventTypeNote": "Run by a consulting firm (The Digital Fifth) as a commercial conference. Content is strong, but speaking slots, product launches and awards are commonly bundled with sponsorship.",
+      "short": "Bharat Fintech Summit",
+      "hook": "Bank, NBFC and HFC leaders; stage time is paid",
+      "purpose": "Sell"
+    },
+    {
+      "id": "bfsi-tech",
+      "name": "BFSI Tech Innovation Summit & Awards 2027",
+      "start": "2027-02-17",
+      "end": "2027-02-17",
+      "city": "Mumbai",
+      "venue": "Venue not yet named",
+      "organiser": "XhibitIQ",
+      "url": "https://bfsitechsummit.in/",
+      "category": "BFSI & lending",
+      "lobs": [
+        "BFSI partnerships",
+        "Insurance partners",
+        "Tech & AI"
+      ],
+      "audience": "Buyers",
+      "audienceNote": "200+ leaders from banks, NBFCs, insurers and fintechs (CXOs, CX and risk heads)",
+      "relevance": "Medium",
+      "why": "A smaller, tech-focused BFSI summit with AI, claims and customer-service sessions. Award nominations are free; partner awards are aimed at SaaS providers, fintechs, IT vendors and implementation partners. Speakers include Bajaj Auto Credit and Bandhan Life.",
+      "agenda": {
+        "status": "Published",
+        "topics": [
+          "Opening keynote; Beyond the Pilot; The Agentic Bank",
+          "The Autonomous Credit Stack; Fraud vs Intelligence; Beyond AI Adoption",
+          "The Intelligent Customer; The Intelligent Insurance Enterprise; The Data Readiness Test",
+          "Cybersecurity in the Age of AI; The BFSI Vision 2030; awards"
+        ]
+      },
+      "speakers": [
+        "Debesh Kumar Pal, Bajaj Auto Credit",
+        "Sumanta Ghosh, Bandhan Life Insurance",
+        "Kayzad Hiramanek, Edelweiss Life Insurance",
+        "Shruti Ghosh, Yes Bank",
+        "Pravin Kumar, NPCI",
+        "Ashutosh Tiwary, Lendingkart",
+        "Saravanan Krishnamurthy, SEBI",
+        "Lovekesh Thakur, UIDAI",
+        "Praphull Dwivedi, SRG Housing Finance",
+        "Aditya Goenka, YES Securities"
+      ],
+      "sponsors": [
+        "QKS Group",
+        "Publive",
+        "BombayDC",
+        "Devnagri",
+        "Dialnexa",
+        "Dview",
+        "Hedge Equities",
+        "NSIC",
+        "Writer Information",
+        "SugarAI",
+        "Ambit",
+        "Media: Bharat CXO, Finance Outlook India, SiliconIndia, Times Of AI and others"
+      ],
+      "deadlines": [
+        {
+          "label": "Early-bird pass price ends",
+          "date": "2026-12-31",
+          "type": "Register",
+          "note": ""
+        },
+        {
+          "label": "Award nominations close (free)",
+          "date": "2027-01-15",
+          "type": "Award",
+          "note": "Partner awards are open to SaaS providers, fintechs, IT companies, vendors and implementation partners. Contact: boben@bfsitechsummit.in"
+        },
+        {
+          "label": "Speaker applications close",
+          "date": "",
+          "type": "Speak",
+          "note": "Closes in January 2027 (no date given)."
+        }
+      ],
+      "price": "₹4,999 + GST (BFSI professionals); ₹24,999 + GST (vendors, consultants, service providers); group rates for 3+",
+      "dateStatus": "Confirmed",
+      "dateNote": "Confirmed on the organiser's site.",
+      "sources": [
+        {
+          "label": "bfsitechsummit.in",
+          "url": "https://bfsitechsummit.in/"
+        }
+      ],
+      "verified": "2026-12-07",
+      "isNew": true,
+      "eventType": "Paid media event",
+      "eventTypeNote": "Run by an events company (XhibitIQ). Nominations are free, but award-led summits like this make money from sponsors and paid delegates.",
+      "short": "BFSI Tech Summit",
+      "hook": "Full agenda out; free award nominations close 15 Jan",
+      "purpose": "Both"
+    },
+    {
+      "id": "rls",
+      "name": "Retail Leadership Summit 2027",
+      "start": "2027-02-18",
+      "end": "2027-02-19",
+      "city": "Mumbai",
+      "venue": "Jio World Convention Centre",
+      "organiser": "Retailers Association of India (RAI)",
+      "url": "https://rls.net.in/",
+      "category": "Retail",
+      "lobs": [
+        "Mobile & appliances"
+      ],
+      "audience": "Buyers",
+      "audienceNote": "Retail business leaders across formats",
+      "relevance": "Medium",
+      "why": "Electronics chains and large-format retailers attend RAI's flagship summit. Extended warranty and device protection are sold at the retail counter.",
+      "agenda": {
+        "status": "Not yet published",
+        "topics": [
+          "Agenda areas: Leadership, Trends, Omnichannel, Resilience, Insights, Collaboration",
+          "Awards: India Retail Champions Award, Retail Start-up Award"
+        ]
+      },
+      "speakers": [],
+      "sponsors": [
+        "250+ partners cited; none named for 2027 (enquiries: hitesh@rai.net.in)"
+      ],
+      "deadlines": [
+        {
+          "label": "India Retail Champions / Retail Start-up awards",
+          "date": "",
+          "type": "Award",
+          "note": "Awards recognise retailers."
+        }
+      ],
+      "price": "Not listed; check the live registration page",
+      "dateStatus": "Confirmed",
+      "dateNote": "Dates shown on the organiser's site.",
+      "sources": [
+        {
+          "label": "rls.net.in",
+          "url": "https://rls.net.in/"
+        }
+      ],
+      "verified": "2026-12-07",
+      "isNew": true,
+      "eventType": "Industry body",
+      "eventTypeNote": "Flagship summit of the Retailers Association of India (RAI).",
+      "short": "Retail Leadership Summit",
+      "hook": "Electronics and large-format retailers",
+      "purpose": "Sell"
+    },
+    {
+      "id": "dts-mumbai-2027",
+      "name": "Digital Transformation Summit India 2027",
+      "short": "Digital Transformation Summit",
+      "hook": "Agentic contact centre and CRM sessions",
+      "start": "2027-02-24",
+      "end": "2027-02-24",
+      "city": "Mumbai",
+      "venue": "Venue not yet named",
+      "organiser": "Exito Media Concepts",
+      "url": "https://digitransformationsummit.com/india/",
+      "category": "Tech & AI",
+      "lobs": [
+        "Tech & AI"
+      ],
+      "purpose": "Learn",
+      "audience": "Peers",
+      "audienceNote": "CIOs, CTOs and heads of CX, contact centre and CRM from large enterprises",
+      "relevance": "High",
+      "why": "Has a CX track with sessions on the agentic contact centre, single customer identity across systems and AI-orchestrated journeys, the areas behind the alarm centre and CRM. The audience is enterprise CIOs, CTOs and CX heads.",
+      "eventType": "Paid media event",
+      "eventTypeNote": "Run by Exito Media Concepts, an events company, as a commercial conference; passes are by enquiry and past partners are tech vendors.",
+      "agenda": {
+        "status": "Partially published",
+        "topics": [
+          "The Agentic Contact Centre: AI that resolves, not just deflects",
+          "One Customer, Many Systems: solve identity before you activate",
+          "Beyond Personalization: real-time, AI-orchestrated journeys",
+          "The Experience Dividend: turning CX from cost centre to growth engine",
+          "Enterprise AI Economy: from AI spend to enterprise value",
+          "IT at the Speed of Business: a zero-touch operating model",
+          "Rewiring the Martech Stack: consolidation, AI and provable ROI"
+        ]
+      },
+      "speakers": [
+        "Kunal Tawde, Edelweiss Asset Management",
+        "Anil Sharma, PepsiCo",
+        "Jay N Parekh, Neuberg Diagnostics",
+        "Rohit Singh, Shaadi.com",
+        "Shami Kapoor, Marsh",
+        "Sreenivas Pamidimukkala, Mahindra Logistics"
+      ],
+      "sponsors": [
+        "2027 sponsors not announced; past partners include Freshworks, Zoho, Thoughtworks, New Relic, OutSystems"
+      ],
+      "deadlines": [
+        {
+          "label": "Passes by enquiry on the event site",
+          "date": "",
+          "type": "Register",
+          "note": "No price is listed."
+        }
+      ],
+      "price": "Not listed (by enquiry)",
+      "dateStatus": "Confirmed",
+      "dateNote": "24 Feb 2027 is on the organiser's page.",
+      "sources": [
+        {
+          "label": "Event page",
+          "url": "https://digitransformationsummit.com/india/"
+        }
+      ],
+      "verified": "2026-12-09",
+      "isNew": true
+    },
+    {
+      "id": "ahci",
+      "name": "Advantage Healthcare India 2027 (FICCI)",
+      "start": "2027-02-26",
+      "end": "2027-02-28",
+      "city": "Chandigarh",
+      "venue": "Parade Ground, Sector 17 (per listing)",
+      "organiser": "FICCI",
+      "url": "https://ahcindia.ficci.in/",
+      "category": "Medical tourism",
+      "lobs": [
+        "Travel & medical"
+      ],
+      "audience": "Buyers",
+      "audienceNote": "Indian hospitals and international medical-travel buyers and facilitators",
+      "relevance": "Medium",
+      "why": "Asia's largest medical value travel event. Indian hospitals and international medical-travel facilitators attend. It is held in Chandigarh, and the dates are not yet on FICCI's own site.",
+      "agenda": {
+        "status": "Not yet published",
+        "topics": []
+      },
+      "speakers": [],
+      "sponsors": [],
+      "deadlines": [],
+      "price": "Not listed",
+      "dateStatus": "To verify",
+      "dateNote": "26–28 Feb 2027 in Chandigarh comes from a trade-fair listing only; FICCI's site still shows older editions (the 8th was Feb 2026 in Greater Noida).",
+      "sources": [
+        {
+          "label": "Trade-fair listing",
+          "url": "https://www.cantonfair.net/event/25140-advantage-healthcare-india-2027"
+        },
+        {
+          "label": "FICCI AHCI site",
+          "url": "https://ahcindia.ficci.in/"
+        }
+      ],
+      "verified": "2026-12-07",
+      "isNew": false,
+      "eventType": "Industry body",
+      "eventTypeNote": "Organised by FICCI with support from the health, commerce, tourism and Ayush ministries.",
+      "short": "Advantage Healthcare India",
+      "hook": "Hospitals and medical-travel facilitators",
+      "purpose": "Sell"
+    },
+    {
+      "id": "iisa",
+      "name": "India Insurance Summit & Awards 2027",
+      "start": "2027-03-05",
+      "end": "2027-03-05",
+      "city": "Mumbai",
+      "venue": "Hotel The Lalit",
+      "organiser": "Synnex Group",
+      "url": "https://www.indiainsurancesummit.com/",
+      "category": "Insurance",
+      "lobs": [
+        "Insurance partners",
+        "Roadside assistance",
+        "Mobile & appliances",
+        "Travel & medical",
+        "Tech & AI"
+      ],
+      "audience": "Buyers",
+      "audienceNote": "500+ decision makers from insurers, brokers, TPAs and agencies",
+      "relevance": "High",
+      "why": "Insurers, brokers and TPAs attend, with AI in claims and customer-service sessions on the agenda. OneAssist was a business development partner at the last edition. Award categories include Insurtech Partner of the Year and Customer Service Company of the Year; eligibility and fees are not stated.",
+      "agenda": {
+        "status": "Partially published",
+        "topics": [
+          "8:30 am–6:30 pm; 10+ sessions, 35+ speakers",
+          "AI in insurtech, claims management, gen AI for sales and onboarding, underwriting automation",
+          "Dedicated stages: Gen AI for insurance sales, onboarding and customer service",
+          "Digital and proactive claims management",
+          "Automation and AI in underwriting"
+        ]
+      },
+      "speakers": [
+        "Preeti Chandrashekhar, Institute of Actuaries of India",
+        "Krishnanand Menon, NTT India",
+        "Kaushik Venkatachary, FirstApex",
+        "Mathangi Sri Ramachandran, YuVerse",
+        "Kishore Khanchandani, Magma General Insurance",
+        "Chirag Bhojani, ICICI Lombard",
+        "Mayur Sankhe, LUMIQ",
+        "Vaibhav Dobriyal, Lumiq"
+      ],
+      "sponsors": [
+        "NTT DATA (presenting)",
+        "Spocto X & YuVerse (associate)",
+        "Lumiq (award partner)",
+        "FirstApex (insurtech partner)",
+        "Datamatics",
+        "OneAssist (business development partner)",
+        "Flipkart",
+        "BimaPay",
+        "Nyayanidhi",
+        "Gridlines",
+        "ValueMomentum",
+        "Zinnia",
+        "Partners shown are mostly from the previous edition"
+      ],
+      "deadlines": [
+        {
+          "label": "Award nominations close",
+          "date": "2027-02-22",
+          "type": "Award",
+          "note": "Eligibility and fees are not stated."
+        }
+      ],
+      "price": "₹5,000 + GST per delegate (invite-only; spot registration subject to approval)",
+      "dateStatus": "Confirmed",
+      "dateNote": "Confirmed on the organiser's site.",
+      "sources": [
+        {
+          "label": "indiainsurancesummit.com",
+          "url": "https://www.indiainsurancesummit.com/"
+        },
+        {
+          "label": "Awards page",
+          "url": "https://www.indiainsurancesummit.com/awards/"
+        }
+      ],
+      "verified": "2026-12-07",
+      "isNew": true,
+      "eventType": "Paid media event",
+      "eventTypeNote": "Run by an events company (Synnex Group) as an awards-led property. Awards and speaking slots at these events are usually tied to sponsorship or paid entries.",
+      "short": "India Insurance Summit",
+      "hook": "Insurers, brokers and TPAs; 8 speakers out",
+      "purpose": "Both"
+    }
+  ],
+  "pageUrl": "https://acrossassist-marketing.github.io/events/"
+}

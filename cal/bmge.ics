@@ -1,0 +1,19 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Across Assist//Industry Events//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:bmge@acrossassist-events
+DTSTAMP:20261214T072036Z
+DTSTART;VALUE=DATE:20270204
+DTEND;VALUE=DATE:20270210
+SUMMARY:Bharat Mobility Global Expo 2027
+LOCATION:Bharat Mandapam and Yashobhoomi\, Dwarka\, New Delhi
+DESCRIPTION:Car and two-wheeler OEMs\; Dealers' Day 5 Feb\nEvent site: ht
+ tps://www.bharat-mobility.com/\nPlanner: https://acrossassist-marketing.g
+ ithub.io/events/#bmge
+URL:https://www.bharat-mobility.com/
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR

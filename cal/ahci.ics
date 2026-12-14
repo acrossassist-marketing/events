@@ -1,0 +1,19 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Across Assist//Industry Events//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:ahci@acrossassist-events
+DTSTAMP:20261214T072036Z
+DTSTART;VALUE=DATE:20270226
+DTEND;VALUE=DATE:20270301
+SUMMARY:Advantage Healthcare India 2027 (FICCI) (date to confirm)
+LOCATION:Parade Ground\, Sector 17 (per listing)\, Chandigarh
+DESCRIPTION:Hospitals and medical-travel facilitators\nExpected date\, no
+ t yet confirmed by the organiser.\nEvent site: https://ahcindia.ficci.in/
+ \nPlanner: https://acrossassist-marketing.github.io/events/#ahci
+URL:https://ahcindia.ficci.in/
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR

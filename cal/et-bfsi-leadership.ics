@@ -1,0 +1,21 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Across Assist//Industry Events//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:et-bfsi-leadership@acrossassist-events
+DTSTAMP:20261214T072036Z
+DTSTART;VALUE=DATE:20261208
+DTEND;VALUE=DATE:20261209
+SUMMARY:ET Edge BFSI Leadership Summit 2026 (2nd edition) (date to confir
+ m)
+LOCATION:Mumbai
+DESCRIPTION:Bank and NBFC CXOs\; agenda and venue unpublished\nExpected d
+ ate\, not yet confirmed by the organiser.\nEvent site: https://et-edge.co
+ m/conferences/bfsi-leadership/\nPlanner: https://acrossassist-marketing.g
+ ithub.io/events/#et-bfsi-leadership
+URL:https://et-edge.com/conferences/bfsi-leadership/
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR

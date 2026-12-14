@@ -1,0 +1,19 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Across Assist//Industry Events//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:iisa@acrossassist-events
+DTSTAMP:20261214T072036Z
+DTSTART;VALUE=DATE:20270305
+DTEND;VALUE=DATE:20270306
+SUMMARY:India Insurance Summit & Awards 2027
+LOCATION:Hotel The Lalit\, Mumbai
+DESCRIPTION:Insurers\, brokers and TPAs\; 8 speakers out\nEvent site: htt
+ ps://www.indiainsurancesummit.com/\nPlanner: https://acrossassist-marketi
+ ng.github.io/events/#iisa
+URL:https://www.indiainsurancesummit.com/
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR

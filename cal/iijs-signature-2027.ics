@@ -1,0 +1,20 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Across Assist//Industry Events//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:iijs-signature-2027@acrossassist-events
+DTSTAMP:20261214T072036Z
+DTSTART;VALUE=DATE:20270107
+DTEND;VALUE=DATE:20270112
+SUMMARY:IIJS Bharat Signature 2027
+LOCATION:Jio World Convention Centre (7–10 Jan) and Bombay Exhibition C
+ entre\, Goregaon (8–11 Jan)\, Mumbai
+DESCRIPTION:Jewellery retailers from across India\nEvent site: https://gj
+ epc.org/iijs-signature/show-details.php\nPlanner: https://acrossassist-ma
+ rketing.github.io/events/#iijs-signature-2027
+URL:https://gjepc.org/iijs-signature/show-details.php
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR

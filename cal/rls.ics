@@ -1,0 +1,18 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Across Assist//Industry Events//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:rls@acrossassist-events
+DTSTAMP:20261214T072036Z
+DTSTART;VALUE=DATE:20270218
+DTEND;VALUE=DATE:20270220
+SUMMARY:Retail Leadership Summit 2027
+LOCATION:Jio World Convention Centre\, Mumbai
+DESCRIPTION:Electronics and large-format retailers\nEvent site: https://r
+ ls.net.in/\nPlanner: https://acrossassist-marketing.github.io/events/#rls
+URL:https://rls.net.in/
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR

@@ -1,0 +1,19 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Across Assist//Industry Events//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:et-insurance@acrossassist-events
+DTSTAMP:20261214T072036Z
+DTSTART;VALUE=DATE:20261217
+DTEND;VALUE=DATE:20261218
+SUMMARY:ET Edge Insurance Summit & Awards 2026 (date to confirm)
+LOCATION:Mumbai
+DESCRIPTION:Insurer CXOs in Mumbai\nExpected date\, not yet confirmed by 
+ the organiser.\nEvent site: https://et-edge.com/conferences/insurance/\nP
+ lanner: https://acrossassist-marketing.github.io/events/#et-insurance
+URL:https://et-edge.com/conferences/insurance/
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR

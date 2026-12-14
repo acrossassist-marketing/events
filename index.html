@@ -1,1 +1,537 @@
-<!DOCTYPE html><title>Across Assist events</title><p>Setting up…</p>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="AA Events">
+<title>Industry Events · Across Assist</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a CEO glances, sees what needs a decision, taps one event for the brief
+   IDEA an events board: a clean month-by-month timeline; each event opens to its brief and next step
+   PICTURE the Act-now ticket row (dates large) and the timeline; calendar view one tap away
+   COLOUR Across Assist Design System: brand blue #1363DF leads, orange #FF8B26 marks urgency, cool neutrals, navy at night
+   TYPE Poppins only; weight and size for hierarchy, very little body text on the board
+   LAYOUT white logo bar, slim blue header with 2 stats, toolbar, timeline; drawer for detail; phone stacks */
+:root{color-scheme:light dark;--bg:light-dark(#f8fafc,#071f45);--card:light-dark(#ffffff,#0a2f69);--ink:light-dark(#0b0f17,#eef3fc);--mute:light-dark(#555f6d,#a6c4f8);--faint:light-dark(#98a1ae,#6e9df0);--line:light-dark(#e1e6ec,#0c3f90);--zone:light-dark(#eaf1fe,#0c3f90);--blue:#1363df;--blue-ink:light-dark(#1363df,#a6c4f8);--mid:light-dark(#6e9df0,#6e9df0);--low:light-dark(#c4cbd4,#555f6d);--orange:#ff8b26;--orange-ink:light-dark(#d5610a,#ffb05c);--orange-bg:light-dark(#fff4e9,rgba(255,139,38,.14));--green:light-dark(#1e9e5a,#5fd394);--green-bg:light-dark(#e6f6ed,rgba(30,158,90,.18));--sh:0 1px 3px rgba(11,15,23,.08),0 1px 2px rgba(11,15,23,.04);--sh-lg:0 12px 28px rgba(11,15,23,.12),0 4px 8px rgba(11,15,23,.05)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:15px/1.5 Poppins,system-ui,-apple-system,'Segoe UI',sans-serif;overflow-x:clip}
+button,select{font:inherit;color:inherit}
+a{color:var(--blue-ink)}
+svg.i{width:16px;height:16px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;vertical-align:-3px}
+.px{padding-left:max(4vw,16px);padding-right:max(4vw,16px)}
+.wrap{max-width:1160px;margin:0 auto}
+.logobar{background:#fff;border-bottom:1px solid #e1e6ec}
+.logobar .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:64px}
+.logobar img{height:56px;width:auto;display:block}
+.btn{display:inline-flex;align-items:center;gap:8px;border-radius:999px;padding:9px 16px;min-height:44px;font-weight:600;font-size:14px;cursor:pointer;border:1.5px solid #1363df;background:#fff;color:#1363df;white-space:nowrap}
+.btn:hover{background:#eaf1fe}
+.btn:focus-visible,.seg button:focus-visible,select:focus-visible,.tick:focus-visible,.row:focus-visible,.pin:focus-visible,.tgl:focus-visible{outline:none;box-shadow:0 0 0 3px #a6c4f8}
+.hero{background:var(--blue);color:#fff;border-bottom:4px solid var(--orange);padding-top:22px;padding-bottom:22px}
+.hero .wrap{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap}
+h1{font-size:clamp(26px,3.4vw,38px);line-height:1.08;letter-spacing:-.02em;margin:0 0 4px;font-weight:700}
+.sub{margin:0;color:#cfe0fc;font-size:14px}
+.stats{display:flex;gap:28px}
+.stat b{display:block;font-size:clamp(26px,3vw,34px);line-height:1;font-weight:700}
+.stat span{display:block;max-width:190px;margin-top:4px;font-size:13px;line-height:1.35;color:#cfe0fc}
+.stat.hot b{color:#ffcd96}
+.sec{padding-top:22px}
+.sh{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:0 0 10px}
+h2{font-size:18px;margin:0;font-weight:600;letter-spacing:-.01em}
+.sh small{color:var(--mute);font-size:13px}
+.tickets{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:2px 2px 10px}
+.tick{flex:0 0 230px;scroll-snap-align:start;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:var(--sh);padding:14px 16px;cursor:pointer;display:flex;align-items:flex-start;justify-content:flex-start;font:inherit;color:inherit;-webkit-appearance:none;appearance:none;border-top:4px solid var(--orange);transition:transform .2s cubic-bezier(.2,.6,.2,1),box-shadow .2s}
+.tick:hover{transform:translateY(-2px);box-shadow:var(--sh-lg)}
+.tick.open{border-top-color:var(--blue)}
+.tick.paid{border-top-color:var(--line)}
+.tin>.fchip{display:inline-flex}
+.fchip{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:600;margin-top:8px;justify-self:start;padding:3px 9px;border-radius:999px}
+.f-check{color:var(--orange-ink);background:var(--orange-bg)}
+.f-paid{color:var(--mute);background:var(--zone)}
+.f-no{color:var(--mute);border:1px solid var(--line)}
+.next li .nt{display:block;font-size:13px;color:var(--mute);margin-top:2px}
+.next li .fchip{margin:4px 0 0}
+.tin{display:flex;flex-direction:column;align-items:flex-start;gap:2px;width:100%}
+.tin>span{display:block;max-width:100%}
+.tick .d{font-size:22px;font-weight:700;line-height:1.1;color:var(--ink)}
+.tick.paid .d{font-size:17px;color:var(--mute);font-weight:600}
+.tick .in{font-size:13px;font-weight:600;color:var(--orange-ink)}
+.tick.open .in{color:var(--blue-ink)}
+.tick .w{display:flex!important;align-items:center;gap:6px;font-weight:600;font-size:14px;margin-top:6px;color:var(--ink)}
+.tick .e{font-size:13px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.news{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--mute);margin-top:18px}
+.news b{color:var(--orange-ink);font-weight:600;white-space:nowrap;flex:none}
+.news span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:22px 0 6px}
+.seg{display:inline-flex;background:var(--zone);border-radius:999px;padding:3px}
+.seg button{border:0;background:none;border-radius:999px;padding:8px 14px;min-height:38px;cursor:pointer;font-size:14px;font-weight:500;display:inline-flex;align-items:center;gap:6px;color:var(--mute)}
+.seg button[aria-pressed=true]{background:var(--card);color:var(--blue-ink);font-weight:600;box-shadow:var(--sh)}
+select{font-size:14px;padding:8px 12px;min-height:42px;border:1px solid var(--line);border-radius:999px;background:var(--card);max-width:100%}
+.tgl{display:inline-flex;align-items:center;gap:6px;font-size:14px;color:var(--mute);cursor:pointer;border:1px solid var(--line);border-radius:999px;padding:8px 14px;min-height:42px;background:var(--card)}
+.tgl[aria-pressed=true]{color:var(--blue-ink);border-color:var(--blue-ink)}
+.spacer{flex:1}
+.legend{display:flex;gap:14px;font-size:12px;color:var(--mute);flex-wrap:wrap}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;flex:none}
+.p-High{background:var(--blue)}.p-Medium{background:var(--mid)}.p-Low{background:var(--low)}
+.mh{display:flex;align-items:baseline;gap:8px;font-weight:600;font-size:14px;color:var(--mute);margin:22px 0 8px}
+.mh span{font-weight:400;font-size:13px}
+.list{display:grid;gap:8px}
+.row{font:inherit;color:inherit;-webkit-appearance:none;appearance:none;display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:14px;align-items:center;width:100%;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:var(--sh);padding:12px 16px;cursor:pointer;transition:transform .2s cubic-bezier(.2,.6,.2,1),box-shadow .2s}
+.row:hover{transform:translateY(-2px);box-shadow:var(--sh-lg)}
+.row.dim{opacity:.72}
+.rw{position:relative}
+.row{padding-right:64px}
+.row.int{border:1.5px solid var(--orange)}
+.star{position:absolute;top:50%;right:10px;transform:translateY(-50%);width:44px;height:44px;border:0;background:none;border-radius:999px;color:var(--faint);cursor:pointer;display:grid;place-items:center}
+.star:hover{background:var(--zone)}
+.star:focus-visible{outline:none;box-shadow:0 0 0 3px #a6c4f8}
+.star svg.i{width:22px;height:22px}
+.star[aria-pressed=true]{color:var(--orange)}
+.star[aria-pressed=true] svg{fill:currentColor}
+.nodb .star,.nodb #f-who,.nodb .dstar,.nodb .who{display:none}
+.who{display:flex;align-items:center;gap:5px;font-size:13px;font-weight:600;color:var(--orange-ink);margin-top:4px}
+.who svg.i{width:14px;height:14px;fill:currentColor}
+.dwho{font-size:13px;color:#fff;margin-top:8px;display:flex;flex-wrap:wrap;gap:6px}
+.dwho span{background:rgba(255,255,255,.16);border-radius:999px;padding:3px 10px}
+.c-upd{background:var(--orange);color:#fff;border-color:transparent;font-weight:600}
+.dstar{display:inline-flex;align-items:center;gap:8px;margin-top:12px;border:1.5px solid #fff;background:transparent;color:#fff;border-radius:999px;padding:8px 16px;min-height:44px;font-weight:600;font-size:14px;cursor:pointer}
+.dstar[aria-pressed=true]{background:#fff;color:var(--orange-ink);border-color:#fff}
+.dstar[aria-pressed=true] svg{fill:currentColor}
+.dstar:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.dby{display:block;font-size:12px;color:#cfe0fc;margin-top:6px}
+.pin .pst{color:var(--orange);margin-left:4px}
+.tgl svg.i{width:15px;height:15px}
+.tgl[aria-pressed=true] svg{fill:currentColor;color:var(--orange)}
+.cal{display:grid;justify-items:center;line-height:1;border-radius:10px;padding:8px 0;background:var(--zone)}
+.cal b{font-size:22px;font-weight:700;white-space:nowrap}
+.cal.m b{font-size:16px}
+.cal.exp{background:none;border:1.5px dashed var(--orange-ink);padding:6px 0}
+.cal.exp b{color:var(--orange-ink)}
+.cal .ex{font-size:10px;font-weight:600;color:var(--orange-ink);text-transform:none;margin-top:3px}
+.cal span{font-size:11px;font-weight:600;color:var(--mute);text-transform:uppercase;margin-top:3px}
+.nm{display:flex;align-items:center;gap:8px;font-weight:600;font-size:16px;line-height:1.3}
+.hk{font-size:13px;color:var(--mute);margin-top:2px}
+.chips{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.chip{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:500;padding:4px 10px;border-radius:999px;border:1px solid var(--line);white-space:nowrap;color:var(--mute)}
+.c-act{background:var(--zone);border-color:transparent;color:var(--blue-ink);font-weight:600}
+.c-paid{background:var(--orange-bg);border-color:transparent;color:var(--orange-ink)}
+.c-ind{background:var(--green-bg);border-color:transparent;color:var(--green)}
+.c-learn{background:light-dark(#efeafe,rgba(139,92,246,.2));border-color:transparent;color:light-dark(#5b35c9,#c4b5fd)}
+.c-tbc{color:var(--orange-ink);border-color:light-dark(#ffcd96,#a94b0b)}
+.none{color:var(--mute);padding:20px 0}
+.planner{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;margin-top:12px}
+.mcol{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;min-height:200px}
+.mname{font-weight:600;font-size:14px;margin-bottom:10px;display:flex;justify-content:space-between}
+.mname span{color:var(--faint);font-weight:500}
+.pin{display:flex;gap:8px;align-items:flex-start;width:100%;text-align:left;border:0;background:none;border-radius:8px;padding:6px;cursor:pointer;font-size:13px;line-height:1.3}
+.pin:hover{background:var(--zone)}
+.pin .dot{margin-top:4px}
+.pin b{font-weight:600;display:block}
+.pin small{color:var(--mute)}
+.empty{font-size:13px;color:var(--faint)}
+footer{margin-top:36px;padding-top:18px;padding-bottom:28px;border-top:1px solid var(--line);font-size:13px;color:var(--mute)}
+footer details summary{cursor:pointer;font-weight:600;color:var(--ink);min-height:40px;display:flex;align-items:center}
+footer ul{margin:4px 0 10px;padding-left:18px}
+footer li{margin:3px 0}
+.shade{position:fixed;inset:0;background:rgba(7,31,69,.45);opacity:0;pointer-events:none;transition:opacity .2s;z-index:4}
+.shade.on{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(520px,100%);background:var(--bg);transform:translateX(100%);transition:transform .25s cubic-bezier(.2,.6,.2,1);overflow-y:auto;z-index:5;box-shadow:var(--sh-lg)}
+.drawer.on{transform:none}
+.dh{background:var(--blue);color:#fff;padding:16px 20px 18px;border-bottom:4px solid var(--orange);position:sticky;top:0;z-index:1}
+.dh .top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.dh .chips{justify-content:flex-start}
+.dh .chip{background:rgba(255,255,255,.16);border-color:transparent;color:#fff}
+.x{background:rgba(255,255,255,.16);border:0;color:#fff;border-radius:999px;width:44px;height:44px;display:grid;place-items:center;cursor:pointer;flex:none}
+.x:focus-visible{outline:2px solid #fff}
+.dh h2{font-size:clamp(20px,2.6vw,24px);line-height:1.15;margin:10px 0 4px;color:#fff;font-weight:700}
+.dh p{margin:0;color:#cfe0fc;font-size:14px}
+.db{padding:16px 20px 30px;display:grid;gap:14px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.next{border:1.5px solid var(--orange);background:var(--orange-bg)}
+.next .lbl{display:flex;align-items:center;gap:6px;font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--orange-ink)}
+.next .act{font-size:18px;font-weight:700;margin:4px 0}
+.next ul{margin:6px 0 0;padding:0;list-style:none;display:grid;gap:4px;font-size:14px}
+.next li{display:flex;gap:8px}
+.next li b{white-space:nowrap;color:var(--orange-ink);flex:none;min-width:3.2em}
+.why{margin:0;font-size:15px}
+.paid{font-size:13px;color:var(--orange-ink);margin-top:8px;display:flex;gap:6px}
+.facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.f{display:flex;gap:10px;align-items:flex-start}
+.f svg.i{color:var(--blue-ink);margin-top:3px}
+.f small{display:block;font-size:12px;color:var(--mute)}
+.f div{font-size:14px;font-weight:500;line-height:1.35}
+.tbc{color:var(--orange-ink);font-size:12px;font-weight:500}
+details.box summary{cursor:pointer;display:flex;justify-content:space-between;align-items:center;font-weight:600;min-height:28px;list-style:none}
+details.box summary::-webkit-details-marker{display:none}
+details.box summary::after{content:"+";font-size:20px;color:var(--mute)}
+details.box[open] summary::after{content:"−"}
+details.box summary span{font-weight:500;font-size:13px;color:var(--mute);margin-left:auto;margin-right:10px}
+details.box ul{margin:10px 0 0;padding-left:18px;font-size:14px}
+details.box li{margin:3px 0}
+.src{font-size:12px;color:var(--mute)}
+.calbox .lbl{font-weight:600;margin-bottom:10px;display:flex;align-items:center;gap:8px}
+.calbtns{display:flex;gap:8px;flex-wrap:wrap}
+.calbtns a{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:9px 16px;border-radius:999px;font-weight:600;font-size:14px;text-decoration:none;border:1.5px solid var(--blue-ink);color:var(--blue-ink)}
+.calbtns a.pri{background:var(--blue);border-color:var(--blue);color:#fff}
+.calbtns a:focus-visible{outline:none;box-shadow:0 0 0 3px #a6c4f8}
+.calbox p{margin:10px 0 0;font-size:12px;color:var(--mute)}
+.src a{margin-right:10px}
+.fresh{display:flex;align-items:flex-start;gap:12px;margin-top:16px;background:var(--card);border:1.5px solid var(--orange);border-radius:14px;padding:12px 14px;box-shadow:var(--sh)}
+.fresh[hidden]{display:none}
+.fresh .fi{color:var(--orange);flex:none;margin-top:2px}
+.fresh .fi svg.i{width:20px;height:20px;fill:currentColor}
+.fresh .fb{flex:1;min-width:0}
+.fresh .ft{font-weight:600;font-size:14px;margin-bottom:6px}
+.fresh .fl{display:flex;flex-wrap:wrap;gap:6px}
+.fresh .fl button{font:inherit;font-size:13px;border:1px solid var(--line);background:var(--zone);color:var(--ink);border-radius:999px;padding:5px 12px;min-height:34px;cursor:pointer;text-align:left}
+.fresh .fl button b{font-weight:600}
+.fresh .fl button:focus-visible,.fresh .fx:focus-visible{outline:none;box-shadow:0 0 0 3px #a6c4f8}
+.fresh .fm{font-size:13px;color:var(--mute);align-self:center}
+.fresh .fx{flex:none;border:0;background:none;color:var(--mute);font:inherit;font-size:13px;font-weight:600;cursor:pointer;min-height:34px;padding:0 6px}
+.newb{display:inline-block;vertical-align:middle;margin-left:10px;background:var(--orange);color:#fff;font-size:13px;font-weight:700;letter-spacing:0;border-radius:999px;padding:3px 10px;line-height:1.3;cursor:pointer;border:0;font-family:inherit}
+.newb[hidden]{display:none}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:#071f45;color:#fff;padding:10px 16px;border-radius:999px;font-size:14px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:6}
+.toast.on{opacity:1}
+.copybox{margin-top:10px}
+.copybox textarea{width:100%;min-height:180px;font:14px/1.5 Poppins,sans-serif;padding:10px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink)}
+@media(max-width:980px){.planner{display:flex;overflow-x:auto;scroll-snap-type:x mandatory}.mcol{flex:0 0 min(240px,72vw);scroll-snap-align:start}}
+@media(max-width:700px){.star{top:8px;transform:none}.row{grid-template-columns:60px minmax(0,1fr)}.chips.rc{grid-column:2;justify-content:flex-start}.stats{gap:18px;width:100%}.legend{display:none}.logobar img{height:44px}.btn span.t{display:none}.facts{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:520px){.bar select{flex:1 1 40%}.tick{flex-basis:200px}}
+@media(prefers-reduced-motion:reduce){.drawer,.shade,.row,.tick{transition:none}}
+</style>
+</head>
+<body class="nodb">
+<div class="logobar px"><div class="wrap">
+  <img src="assets/logo-horizontal.png" alt="Across Assist: Trust, Care, Protect">
+  <button class="btn" id="copyb" title="Copy this week's update for WhatsApp or email"><svg class="i" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span class="t">Copy weekly update</span></button>
+</div></div>
+
+<header class="hero px"><div class="wrap">
+  <div><h1>Industry events<button class="newb" id="newb" hidden></button></h1><p class="sub" id="sub">Pan-India · next 6 months</p></div>
+  <div class="stats" id="stats"></div>
+</div></header>
+
+<main class="px"><div class="wrap">
+  <div class="fresh" id="fresh" hidden role="region" aria-label="New since your last visit"></div>
+  <div class="copybox" id="copybox" hidden><textarea id="copytext" readonly aria-label="Weekly update text"></textarea></div>
+
+  <div class="bar" role="toolbar" aria-label="View and filters">
+    <div class="seg" role="group" aria-label="View">
+      <button data-view="list" aria-pressed="true"><svg class="i" viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg>Timeline</button>
+      <button data-view="cal" aria-pressed="false"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>Calendar</button>
+    </div>
+    <select id="f-lob" aria-label="Business line"></select>
+    <select id="f-type" aria-label="Event type"></select>
+    <select id="f-city" aria-label="City"></select>
+    <select id="f-who" aria-label="Marked as interested by"></select>
+    <span class="spacer"></span>
+    <div class="legend"><span><i class="dot p-High"></i> High</span><span><i class="dot p-Medium"></i> Medium</span><span><i class="dot p-Low"></i> Low</span></div>
+  </div>
+
+  <section id="v-list" aria-label="Timeline"></section>
+  <section id="v-cal" hidden aria-label="Calendar"><div class="planner" id="planner"></div></section>
+
+  <footer>
+    <details><summary>How events are picked</summary>
+      <ul>
+        <li><b>Priority</b> depends mainly on who attends. High means buyers (insurers, banks, NBFCs, OEMs, retailers, travel firms, hospitals), a fit with a business line, and a senior audience.</li>
+        <li>Events tagged <b>Learn</b> (tech, AI, operations) are included only when the sessions match how Across Assist runs: AI in claims and customer service, contact centres, CRM, fraud and connected cars. Developer, coding and general tech events are left out.</li>
+        <li><b>Paid</b> events are run by media houses or events companies, so stage time and awards usually come with a sponsorship fee. <b>Industry body</b> events are run by associations or government. <b>Trade shows</b> are free to walk.</li>
+        <li><b>Star</b> an event to mark yourself as interested. Everyone with access sees who is interested in what. The weekly refresh checks any marked event first and in full.</li>
+        <li>A date with a <b>dashed outline marked "Expected"</b> comes from a listing or calendar, not the organiser's own event page. It may still change.</li>
+      </ul>
+    </details>
+    <div id="foot"></div>
+  </footer>
+</div></main>
+
+<div class="shade" id="shade"></div>
+<aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="d-title" aria-hidden="true"></aside>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ic=p=>`<svg class="i" viewBox="0 0 24 24">${p}</svg>`;
+const I={
+  cal:ic('<rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/>'),
+  pin:ic('<path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/>'),
+  org:ic('<rect x="4" y="2" width="16" height="20" rx="2"/><path d="M9 22v-4h6v4M8 6h.01M12 6h.01M16 6h.01M8 10h.01M12 10h.01M16 10h.01M8 14h.01M12 14h.01M16 14h.01"/>'),
+  rupee:ic('<path d="M6 3h12M6 8h12M6 13l8.5 8M6 13h3a5 5 0 0 0 0-10"/>'),
+  users:ic('<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/>'),
+  ticket:ic('<path d="M2 9a3 3 0 0 0 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 0 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2z"/>'),
+  award:ic('<circle cx="12" cy="8" r="6"/><path d="M15.5 13.5 17 22l-5-3-5 3 1.5-8.5"/>'),
+  mic:ic('<path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2M12 19v3"/>'),
+  check:ic('<path d="M20 6 9 17l-5-5"/>'),
+  mega:ic('<path d="m3 11 18-5v12L3 14v-3z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/>'),
+  skip:ic('<circle cx="12" cy="12" r="10"/><path d="m4.9 4.9 14.2 14.2"/>'),
+  clock:ic('<circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/>'),
+  alert:ic('<circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/>'),
+  build:ic('<path d="M3 21h18M5 21V9l7-5 7 5v12M9 21v-6h6v6"/>'),
+  store:ic('<path d="M3 9l1-5h16l1 5M3 9h18v11H3zM9 20v-6h6v6"/>'),
+  x:ic('<path d="M18 6 6 18M6 6l12 12"/>'),
+  learn:ic('<path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>'),
+  star:ic('<polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/>'),
+  ext:ic('<path d="M15 3h6v6M10 14 21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>')
+};
+const ACT={Attend:['Attend',I.check],Speak:['Apply to speak',I.mic],'Award entry':['Enter awards',I.award],Sponsor:['Sponsor',I.mega],Skip:['Optional',I.skip]};
+const DTYPE={Award:['Enter awards',I.award],Speak:['Apply to speak',I.mic],Register:['Early-bird ends',I.ticket],Sponsor:['Paid option',I.mega]};
+const FIT={Check:['Check eligibility','f-check',I.alert],Paid:['Usually paid','f-paid',I.rupee],Unlikely:['Unlikely for us','f-no',I.skip]};
+const fitChip=x=>{const f=FIT[x.fit];return f?`<span class="fchip ${f[1]}">${f[2]}${esc(f[0])}</span>`:''};
+const TYPE={'Paid media event':['Paid','c-paid',I.rupee],'Industry body':['Industry body','c-ind',I.build],'Trade show':['Trade show','',I.store]};
+const MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const MONL=['January','February','March','April','May','June','July','August','September','October','November','December'];
+const RANK={High:0,Medium:1,Low:2};
+const d=s=>{const [y,m,dd]=s.split('-').map(Number);return new Date(y,m-1,dd)};
+const fmt=s=>{const x=d(s);return x.getDate()+' '+MON[x.getMonth()]+' '+x.getFullYear()};
+const dm=s=>{const x=d(s);return x.getDate()+' '+MON[x.getMonth()]};
+const range=e=>{const a=d(e.start),b=d(e.end);if(e.start===e.end)return dm(e.start);if(a.getMonth()===b.getMonth())return a.getDate()+'–'+b.getDate()+' '+MON[a.getMonth()];return dm(e.start)+' – '+dm(e.end)};
+const safeUrl=u=>/^https?:\/\//i.test(u||'')?u:'';
+const today=new Date();today.setHours(0,0,0,0);
+const end3=new Date(today.getFullYear(),today.getMonth()+4,0);
+const daysTo=s=>Math.round((d(s)-today)/864e5);
+const short=e=>e.short||e.name;
+let DATA=null,F={lob:'All',type:'All',city:'All',view:'list',int:false};
+let MARKS={},NAMES={},DB=null,USER=null,ME=null,dbOn=false,MYSEEN=null,PREVSEEN=undefined,FIRST=true,FRESHOFF=false,LIVE=[];
+F.who='all';
+const whoFor=id=>Object.keys(MARKS).filter(u=>MARKS[u]&&MARKS[u][id]).sort((a,b)=>String(MARKS[a][id]).localeCompare(String(MARKS[b][id])));
+const isInt=id=>whoFor(id).length>0;
+const mine=id=>!!(ME&&MARKS[ME]&&MARKS[ME][id]);
+const nm=u=>u===ME?'You':((NAMES[u]||'').split(' ')[0]||'Someone');
+const fullNm=u=>u===ME?'You':(NAMES[u]||'Someone');
+const whoText=id=>{const w=whoFor(id).sort((a,b)=>(a===ME?-1:b===ME?1:0));if(!w.length)return '';const n=w.map(nm);return (n.length<=2?n.join(' and '):n.slice(0,2).join(', ')+' and '+(n.length-2)+' more')+' interested'};
+try{F.view=localStorage.getItem('aa-ev-view')||'list'}catch(e){}
+
+const upcoming=()=>DATA.events.filter(e=>d(e.end)>=today).sort((a,b)=>a.start.localeCompare(b.start)||RANK[a.relevance]-RANK[b.relevance]);
+const whoOk=e=>F.who==='all'||(F.who==='any'?isInt(e.id):F.who==='me'?mine(e.id):!!(MARKS[F.who]&&MARKS[F.who][e.id]));
+const visible=e=>whoOk(e)&&(F.lob==='All'||(e.lobs||[]).includes(F.lob))&&(F.type==='All'||e.eventType===F.type)&&(F.city==='All'||e.city===F.city);
+const deadlines=(list,all0)=>{
+  const all=list.flatMap(e=>(e.deadlines||[]).map(x=>({...x,ev:e}))).filter(x=>(!x.date||d(x.date)>=today));
+  const dated=all.filter(x=>x.date).sort((a,b)=>a.date.localeCompare(b.date));
+  const open=all.filter(x=>!x.date).sort((a,b)=>RANK[a.ev.relevance]-RANK[b.ev.relevance]||a.ev.start.localeCompare(b.ev.start));
+  return [...dated,...open];
+};
+
+function header(){
+  const up=upcoming();
+  const NCR=/^(new delhi|delhi|gurugram|gurgaon|noida|greater noida|faridabad|ghaziabad)$/i;
+  const ncr=up.filter(e=>NCR.test((e.city||'').trim())).length;
+  const ni=up.filter(e=>isInt(e.id)).length;
+  $('#stats').innerHTML=`<div class="stat"><b>${ncr}</b><span>${ncr===1?'event':'events'} in Delhi NCR, out of ${up.length} upcoming</span></div>`+(dbOn?`<div class="stat hot"><b>${ni}</b><span>${ni===1?'event has':'events have'} been marked as interested by the team</span></div>`:'');
+  const last=up.length?up[up.length-1]:null;
+  $('#sub').textContent=(up.length?MON[d(up[0].start).getMonth()]+' '+d(up[0].start).getFullYear()+' – '+MON[d(last.start).getMonth()]+' '+d(last.start).getFullYear():'No upcoming events')+' · Pan-India · Updated '+fmt(DATA.updated);
+}
+
+function tickets(){
+}
+
+function chips(e,inDrawer){
+  const out=[];
+  if(!inDrawer&&isInt(e.id)&&e.isNew&&!DATA.events.every(x=>x.isNew))out.push(`<span class="chip c-upd">Updated this week</span>`);
+  if(e.purpose==='Learn'||e.purpose==='Both')out.push(`<span class="chip c-learn" title="Useful for learning: tech, AI, operations">${I.learn}${e.purpose==='Both'?'Sell + Learn':'Learn'}</span>`);
+  const t=TYPE[e.eventType];if(t)out.push(`<span class="chip ${t[1]}">${t[2]}${esc(t[0])}</span>`);
+  return out.join('');
+}
+
+function list(){
+  const up=upcoming().filter(visible);
+  if(!up.length){$('#v-list').innerHTML='<p class="none">No events match these filters.</p>';return}
+  let html='',cur='';
+  for(const e of up){
+    const s=d(e.start),k=MONL[s.getMonth()]+' '+s.getFullYear();
+    if(k!==cur){if(cur)html+='</div>';const cnt=up.filter(x=>{const y=d(x.start);return y.getMonth()===s.getMonth()&&y.getFullYear()===s.getFullYear()}).length;html+=`<div class="mh">${esc(k)} <span>${cnt} event${cnt>1?'s':''}</span></div><div class="list">`;cur=k}
+    const multi=e.start!==e.end?'–'+d(e.end).getDate():'';
+    const on=mine(e.id),any=isInt(e.id),wt=whoText(e.id);
+    html+=`<div class="rw"><button class="row ${e.relevance==='Low'?'dim':''} ${any?'int':''}" data-id="${esc(e.id)}"><span class="cal${multi.length>2?' m':''}${e.dateStatus==='To verify'?' exp':''}" ${e.dateStatus==='To verify'?'title="Expected date, not yet confirmed by the organiser"':''}><b>${esc(s.getDate())}${esc(multi)}</b><span>${esc(MON[s.getMonth()])}</span>${e.dateStatus==='To verify'?'<span class="ex">Expected</span>':''}</span><span><span class="nm"><i class="dot p-${esc(e.relevance)}" title="${esc(e.relevance)} priority"></i>${esc(short(e))}</span><span class="hk">${esc(e.city)} · ${esc(e.hook||'')}</span>${wt?`<span class="who">${I.star}${esc(wt)}</span>`:''}</span><span class="chips rc">${chips(e)}</span></button><button class="star" data-star="${esc(e.id)}" aria-pressed="${on}" aria-label="${on?'Remove from interested':'Mark as interested'}: ${esc(short(e))}" title="${on?'Interested':'Mark as interested'}">${I.star}</button></div>`;
+  }
+  $('#v-list').innerHTML=html+'</div>';
+}
+
+function planner(){
+  const up=upcoming().filter(visible);
+  const first=up.length?d(up[0].start):today;
+  const start=new Date(first.getFullYear(),first.getMonth(),1);
+  const cols=[...Array(6)].map((_,i)=>new Date(start.getFullYear(),start.getMonth()+i,1));
+  $('#planner').innerHTML=cols.map(m=>{
+    const ev=up.filter(e=>{const s=d(e.start);return s.getFullYear()===m.getFullYear()&&s.getMonth()===m.getMonth()});
+    return `<div class="mcol"><div class="mname">${MONL[m.getMonth()]}<span>${ev.length||''}</span></div>${ev.map(e=>`<button class="pin" data-id="${esc(e.id)}"><i class="dot p-${esc(e.relevance)}"></i><span><b>${esc(short(e))}${isInt(e.id)?'<span class="pst" aria-label="Interested">★</span>':''}</b><small>${e.dateStatus==='To verify'?'Expected ':''}${esc(range(e))} · ${esc(e.city)}</small></span></button>`).join('')||'<div class="empty">No events yet</div>'}</div>`;
+  }).join('');
+}
+
+function filters(){
+  const opt=(arr,cur,all)=>arr.map(v=>`<option value="${esc(v)}"${v===cur?' selected':''}>${esc(v==='All'?all:v)}</option>`).join('');
+  $('#f-lob').innerHTML=opt(['All',...new Set(DATA.events.flatMap(e=>e.lobs||[]))],F.lob,'All business lines');
+  $('#f-type').innerHTML=opt(['All','Paid media event','Industry body','Trade show'],F.type,'All event types');
+  $('#f-city').innerHTML=opt(['All',...[...new Set(DATA.events.map(e=>e.city))].sort()],F.city,'All cities');
+  if(dbOn){const ppl=Object.keys(MARKS).filter(u=>u!==ME&&Object.keys(MARKS[u]||{}).length);
+    const o=[['all','All events'],['any','Marked by anyone'],['me','Marked by me'],...ppl.map(u=>[u,'Marked by '+fullNm(u)])];
+    if(!o.some(x=>x[0]===F.who))F.who='all';
+    $('#f-who').innerHTML=o.map(([v,t])=>`<option value="${esc(v)}"${v===F.who?' selected':''}>${esc(t)}</option>`).join('');}
+  document.querySelectorAll('[data-view]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.view===F.view));
+  $('#v-list').hidden=F.view!=='list';$('#v-cal').hidden=F.view!=='cal';
+}
+
+function render(){header();tickets();list();planner();if(DATA)filters();if(openId)refreshStar();renderFresh();}
+
+const ymd=(s,add)=>{const x=d(s);x.setDate(x.getDate()+(add||0));return x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')+'-'+String(x.getDate()).padStart(2,'0')};
+function calLinks(e){
+  const tbc=e.dateStatus==='To verify';
+  const title=e.name+(tbc?' (date to confirm)':'');
+  const page=(DATA.pageUrl||'')+'#'+e.id;
+  const body=[e.hook||'',tbc?'Expected date, not yet confirmed by the organiser.':'',(e.agenda&&e.agenda.status)?'Agenda: '+e.agenda.status.toLowerCase():'','Event site: '+(safeUrl(e.url)||'n/a'),'Planner: '+page].filter(Boolean).join('\n');
+  const loc=(e.venue&&!/not yet/i.test(e.venue)?e.venue+', ':'')+e.city;
+  const q=o=>Object.entries(o).map(([k,v])=>k+'='+encodeURIComponent(v)).join('&');
+  const outlook='https://outlook.office.com/calendar/0/deeplink/compose?'+q({path:'/calendar/action/compose',rru:'addevent',subject:title,body:body,location:loc,startdt:ymd(e.start),enddt:ymd(e.end,1),allday:'true'});
+  const google='https://calendar.google.com/calendar/render?'+q({action:'TEMPLATE',text:title,details:body,location:loc})+'&dates='+ymd(e.start).replace(/-/g,'')+'/'+ymd(e.end,1).replace(/-/g,'');
+  const apple='cal/'+encodeURIComponent(e.id)+'.ics';
+  return {outlook,google,apple,tbc};
+}
+const ul=a=>'<ul>'+a.map(x=>`<li>${esc(x)}</li>`).join('')+'</ul>';
+let lastFocus=null,openId=null;
+async function refreshStar(){
+  const b=$('#d-star');if(!b||!openId)return;const on=mine(openId);
+  b.setAttribute('aria-pressed',on);b.innerHTML=I.star+(on?'You\u2019re interested':'Mark as interested');
+  const by=$('#d-by');const w=whoFor(openId);
+  by.innerHTML=w.length?'<span class="dwho">'+w.map(u=>`<span>${esc(fullNm(u))} · ${esc(dm(String(MARKS[u][openId]).slice(0,10)))}</span>`).join('')+'</span>':'';
+}
+function openEv(id,push){
+  const e=DATA&&DATA.events.find(x=>x.id===id);if(!e)return;
+  lastFocus=document.activeElement;
+  const dl=(e.deadlines||[]).filter(x=>!x.date||d(x.date)>=today).map(x=>({...x}));
+  const url=safeUrl(e.url);
+  const ag=e.agenda||{status:'Unknown',topics:[]};
+  const sp=e.speakers||[],so=e.sponsors||[];
+  const coll=(title,status,items,emptyTxt,open)=>`<details class="box"${open?' open':''}><summary>${esc(title)}<span>${esc(status)}</span></summary>${items.length?ul(items):`<p class="src" style="margin:8px 0 0">${esc(emptyTxt)}</p>`}</details>`;
+  $('#drawer').innerHTML=`<div class="dh"><div class="top"><div class="chips"><span class="chip">${esc(e.relevance)} priority</span>${chips(e,true)}</div><button class="x" id="d-close" aria-label="Close">${I.x}</button></div><h2 id="d-title">${esc(e.name)}</h2><p>${e.dateStatus==='To verify'?'Expected ':''}${esc(range(e))} ${esc(d(e.start).getFullYear())} · ${esc(e.city)}</p><button class="dstar" id="d-star" data-star="${esc(e.id)}" aria-pressed="false"></button><span class="dby" id="d-by"></span></div>
+  <div class="db">
+    ${dl.length?`<div class="box next"><div class="lbl">${I.cal}Key dates and contacts</div><ul>${dl.map(x=>`<li><b>${x.date?esc(dm(x.date)):'Open'}</b><span>${esc(x.label)}${x.note?`<span class="nt">${esc(x.note)}</span>`:''}</span></li>`).join('')}</ul></div>`:''}
+    ${(()=>{const c=calLinks(e);return `<div class="box calbox"><div class="lbl">${I.cal}Add to calendar</div><div class="calbtns"><a class="pri" href="${esc(c.outlook)}" target="_blank" rel="noopener">Outlook</a><a href="${esc(c.apple)}">Apple Calendar</a><a href="${esc(c.google)}" target="_blank" rel="noopener">Google Calendar</a></div><p>Adds an all-day entry with the event link and planner link.${c.tbc?' The date isn\u2019t confirmed yet, so the title says \u201cdate to confirm\u201d.':''} Apple Calendar opens the event on iPhone or Mac; tap Add.</p></div>`})()}
+    <div class="box"><p class="why">${esc(e.why)}</p>${e.eventType==='Paid media event'?`<div class="paid">${I.rupee}<span>Paid media event: stage time and awards usually come with sponsorship.</span></div>`:''}</div>
+    <div class="box facts">
+      <div class="f">${I.cal}<div><small>${e.dateStatus==='To verify'?'When (expected)':'When'}</small>${esc(range(e))} ${esc(d(e.start).getFullYear())}${e.dateStatus==='To verify'?`<span class="tbc"><br>${esc(e.dateNote)}</span>`:''}</div></div>
+      <div class="f">${I.pin}<div><small>Where</small>${esc(e.venue)}, ${esc(e.city)}</div></div>
+      <div class="f">${I.users}<div><small>Who's there · ${esc(e.audience)}</small>${esc(e.audienceNote)}</div></div>
+      <div class="f">${I.ticket}<div><small>Cost</small>${esc(e.price)}</div></div>
+      <div class="f">${I.org}<div><small>Organiser</small>${esc(e.organiser)}</div></div>
+      <div class="f">${I.ext}<div><small>Website</small>${url?`<a href="${esc(url)}" target="_blank" rel="noopener">${esc(url.replace(/^https?:\/\/(www\.)?/,'').replace(/\/.*$/,''))}</a>`:'Not listed'}</div></div>
+    </div>
+    ${coll('Agenda',ag.status,ag.topics||[],'Not out yet. Usually posted 2–3 weeks before; it will show here after the next Monday refresh.',(ag.topics||[]).length>0)}
+    ${coll('Speakers',sp.length?sp.length+' listed':'Not announced',sp,'Not announced yet.',false)}
+    ${coll('Brands and sponsors',so.length?so.length+' listed':'Not announced',so,'Not announced yet.',false)}
+    <div class="src">Sources: ${(e.sources||[]).map(s=>safeUrl(s.url)?`<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.label)}</a>`:esc(s.label)).join(' ')} · Checked ${esc(fmt(e.verified))}</div>
+  </div>`;
+  openId=e.id;refreshStar();
+  $('#drawer').classList.add('on');$('#drawer').setAttribute('aria-hidden','false');$('#shade').classList.add('on');$('#drawer').scrollTop=0;
+  $('#d-close').addEventListener('click',()=>closeEv(true));$('#d-close').focus();
+  if(push&&location.hash!=='#'+e.id){try{history.replaceState(null,'','#'+e.id)}catch(x){location.hash=e.id}}
+}
+function closeEv(clear){
+  openId=null;
+  $('#drawer').classList.remove('on');$('#drawer').setAttribute('aria-hidden','true');$('#shade').classList.remove('on');
+  if(clear&&location.hash){try{history.replaceState(null,'',location.pathname+location.search)}catch(x){}}
+  if(lastFocus&&lastFocus.focus)lastFocus.focus();
+}
+
+function updateText(){
+  const up=upcoming(),L=['*Industry events update, '+fmt(DATA.updated)+'*'];
+  const ints=up.filter(e=>isInt(e.id));
+  if(ints.length){L.push('','Events the team is interested in:');ints.forEach(e=>L.push('• '+e.name+', '+(e.dateStatus==='To verify'?'expected ':'')+range(e)+', '+e.city+' ('+whoFor(e.id).map(u=>NAMES[u]||'Someone').join(', ')+'; agenda: '+((e.agenda&&e.agenda.status)||'unknown').toLowerCase()+')'))}
+  const soon=up.filter(e=>e.relevance==='High'&&daysTo(e.start)<=45&&!isInt(e.id));
+  if(soon.length){L.push('','High-priority events in the next 6 weeks:');soon.forEach(e=>L.push('• '+e.name+', '+(e.dateStatus==='To verify'?'expected ':'')+range(e)+', '+e.city+(e.eventType==='Paid media event'?' (paid media event)':'')))}
+  const dl=deadlines(up).filter(x=>x.date).slice(0,3);
+  if(dl.length){L.push('','Coming deadlines:');dl.forEach(x=>L.push('• '+fmt(x.date)+': '+x.label+' ('+x.ev.name+')'))}
+  L.push('','Full planner: '+(DATA.pageUrl||''));
+  return L.join('\n');
+}
+function freshItems(){
+  if(!DATA||!dbOn||PREVSEEN===undefined)return [];
+  const since=PREVSEEN||new Date(Date.now()-14*864e5).toISOString();
+  const out=[];
+  Object.keys(MARKS).forEach(u=>{if(u===ME)return;Object.entries(MARKS[u]||{}).forEach(([id,at])=>{const e=DATA.events.find(x=>x.id===id);if(e&&d(e.end)>=today&&String(at)>since)out.push({u,e,at:String(at)})})});
+  return out.sort((a,b)=>b.at.localeCompare(a.at));
+}
+function renderFresh(){
+  const box=$('#fresh'),b=$('#newb');if(!box)return;
+  const it=freshItems();
+  b.hidden=!it.length||FRESHOFF;b.textContent=it.length+' new';
+  if(!it.length||FRESHOFF){box.hidden=true;return}
+  const show=it.slice(0,5);
+  box.innerHTML=`<span class="fi">${I.star}</span><div class="fb"><div class="ft">${PREVSEEN?'New since you last looked':'Recent interest from the team'}</div><div class="fl">${show.map(x=>`<button data-id="${esc(x.e.id)}"><b>${esc(nm(x.u))}</b> marked ${esc(short(x.e))}</button>`).join('')}${it.length>5?`<span class="fm">and ${it.length-5} more</span>`:''}</div></div><button class="fx" id="fresh-x" aria-label="Dismiss">Got it</button>`;
+  box.hidden=false;
+}
+async function saveMine(events){
+  if(!DB||!ME)throw new Error('no db');
+  await DB.doc('marks/'+ME).set({events:events,seen:MYSEEN||new Date().toISOString()});
+}
+async function toggleInt(id){
+  if(!DB||!ME){toast('Sign in to Claude to mark events');return}
+  const prev=Object.assign({},MARKS[ME]||{});const next=Object.assign({},prev);
+  const was=!!next[id];if(was)delete next[id];else next[id]=new Date().toISOString();
+  MARKS[ME]=next;render();
+  try{await saveMine(next);toast(was?'Removed your interest':'Marked as interested. Everyone can see it.')}
+  catch(x){MARKS[ME]=prev;render();toast('Couldn\u2019t save. Ask Shantanu for \u201cCan edit\u201d access.')}
+}
+async function initDb(){
+  const cl=window.claude;if(!cl||!cl.use){document.body.classList.add('nodb');return}
+  try{USER=await cl.use('user');DB=await cl.use('db')}catch(x){DB=null}
+  if(!DB){document.body.classList.add('nodb');return}
+  try{ME=USER?await USER.id():null}catch(x){ME=null}
+  dbOn=true;document.body.classList.remove('nodb');
+  const timer=setTimeout(()=>{if(!loaded)toast('Interested marks are taking a while to load')},10000);let loaded=false;
+  try{DB.collection('marks').onSnapshot(async snap=>{loaded=true;clearTimeout(timer);const m={};const docs=(snap&&snap.docs)||snap||[];
+    const seen={};docs.forEach(dc=>{const v=typeof dc.data==='function'?dc.data():dc.data;m[dc.id]=(v&&v.events)||{};seen[dc.id]=v&&v.seen});
+    const old=MARKS;MARKS=m;
+    if(FIRST){FIRST=false;let ls=null;try{ls=localStorage.getItem('aa-ev-seen')}catch(x){}
+      PREVSEEN=(ME&&seen[ME])||ls||null;MYSEEN=new Date().toISOString();
+      setTimeout(async()=>{try{localStorage.setItem('aa-ev-seen',MYSEEN)}catch(x){}try{if(ME)await saveMine(MARKS[ME]||{})}catch(x){}},3000);
+    }else{const fresh=[];Object.keys(m).forEach(u=>{if(u===ME)return;Object.keys(m[u]).forEach(id=>{if(!(old[u]&&old[u][id]))fresh.push([u,id])})});
+      LIVE=fresh;}
+    try{const ids=Object.keys(m).concat(ME?[ME]:[]);if(USER&&ids.length){const ps=await USER.profiles(ids);ids.forEach(u=>{NAMES[u]=(ps&&ps[u]&&ps[u].name)||''})}}catch(x){}
+    if(DATA)render();
+    if(LIVE.length&&DATA){const [u,id]=LIVE[0];const e=DATA.events.find(x=>x.id===id);if(e)toast((NAMES[u]||'Someone').split(' ')[0]+' just marked '+short(e)+(LIVE.length>1?' (+'+(LIVE.length-1)+' more)':''));LIVE=[];}
+    },()=>{clearTimeout(timer)})}catch(x){}
+}
+let tt;
+function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),3200)}
+
+document.addEventListener('click',ev=>{
+  if(ev.target.closest('#copyb')){
+    if(!DATA)return;const t=updateText();
+    const fail=()=>{$('#copytext').value=t;$('#copybox').hidden=false;$('#copytext').focus();$('#copytext').select();toast('Select the text and copy it')};
+    try{navigator.clipboard.writeText(t).then(()=>{$('#copybox').hidden=true;toast('Copied. Paste into WhatsApp or Outlook.')},fail)}catch(e){fail()}
+    return;
+  }
+  if(ev.target.closest('#fresh-x')){FRESHOFF=true;renderFresh();return}
+  if(ev.target.closest('#newb')){const f=$('#fresh');FRESHOFF=false;renderFresh();if(f&&!f.hidden)f.scrollIntoView({behavior:'smooth',block:'center'});return}
+  const st=ev.target.closest('[data-star]');
+  if(st){toggleInt(st.dataset.star);return}
+  const v=ev.target.closest('[data-view]');
+  if(v){F.view=v.dataset.view;try{localStorage.setItem('aa-ev-view',F.view)}catch(e){}filters();return}
+  const t=ev.target.closest('[data-id]');
+  if(t&&!t.closest('#drawer'))openEv(t.dataset.id,true);
+});
+$('#f-who').addEventListener('change',ev=>{F.who=ev.target.value;render()});
+['lob','type','city'].forEach(k=>$('#f-'+k).addEventListener('change',ev=>{F[k]=ev.target.value;render()}));
+$('#shade').addEventListener('click',()=>closeEv(true));
+document.addEventListener('keydown',ev=>{if(ev.key==='Escape'&&$('#drawer').classList.contains('on'))closeEv(true)});
+window.addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(h)openEv(h,false);else closeEv(false)});
+
+fetch('events.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).then(j=>{
+  DATA=j;
+  $('#foot').textContent='Prepared by Marketing, Across Assist · '+j.events.length+' events tracked · Refreshed every Monday';
+  filters();render();
+  const h=location.hash.slice(1);if(h)openEv(h,false);
+  initDb().then(()=>{if(DATA)render()});
+}).catch(()=>{$('#v-list').innerHTML='<p class="none">The event list didn’t load. Refresh the page.</p>'});
+}
+</script>
+</body>
+</html>

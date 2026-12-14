@@ -1,0 +1,19 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Across Assist//Industry Events//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:satte@acrossassist-events
+DTSTAMP:20261214T072036Z
+DTSTART;VALUE=DATE:20270119
+DTEND;VALUE=DATE:20270122
+SUMMARY:SATTE 2027
+LOCATION:Yashobhoomi (IICC)\, Dwarka\, New Delhi
+DESCRIPTION:Travel agents and tour operators\, in Delhi\nEvent site: http
+ s://satte.in/\nPlanner: https://acrossassist-marketing.github.io/events/#
+ satte
+URL:https://satte.in/
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR

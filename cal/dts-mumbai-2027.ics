@@ -1,0 +1,19 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Across Assist//Industry Events//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:dts-mumbai-2027@acrossassist-events
+DTSTAMP:20261214T072036Z
+DTSTART;VALUE=DATE:20270224
+DTEND;VALUE=DATE:20270225
+SUMMARY:Digital Transformation Summit India 2027
+LOCATION:Mumbai
+DESCRIPTION:Agentic contact centre and CRM sessions\nEvent site: https://
+ digitransformationsummit.com/india/\nPlanner: https://acrossassist-market
+ ing.github.io/events/#dts-mumbai-2027
+URL:https://digitransformationsummit.com/india/
+TRANSP:TRANSPARENT
+END:VEVENT
+END:VCALENDAR
