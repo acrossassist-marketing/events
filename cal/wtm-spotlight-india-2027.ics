@@ -5,14 +5,14 @@ CALSCALE:GREGORIAN
 METHOD:PUBLISH
 BEGIN:VEVENT
 UID:wtm-spotlight-india-2027@acrossassist-events
-DTSTAMP:20261214T091454Z
+DTSTAMP:20261214T105434Z
 DTSTART;VALUE=DATE:20270302
 DTEND;VALUE=DATE:20270305
 SUMMARY:WTM Spotlight India 2027
 LOCATION:Yashobhoomi (IICC)\, Dwarka\, New Delhi
-DESCRIPTION:1\,000+ curated travel buyers in Delhi\nEvent site: https://w
- ww.wtm.com/spotlight-india/en-gb.html\nPlanner: https://acrossassist-mark
- eting.github.io/events/#wtm-spotlight-india-2027
+DESCRIPTION:1\,000+ curated travel buyers\nEvent site: https://www.wtm.co
+ m/spotlight-india/en-gb.html\nPlanner: https://acrossassist-marketing.git
+ hub.io/events/#wtm-spotlight-india-2027
 URL:https://www.wtm.com/spotlight-india/en-gb.html
 TRANSP:TRANSPARENT
 END:VEVENT

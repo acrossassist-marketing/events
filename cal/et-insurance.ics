@@ -5,14 +5,14 @@ CALSCALE:GREGORIAN
 METHOD:PUBLISH
 BEGIN:VEVENT
 UID:et-insurance@acrossassist-events
-DTSTAMP:20261214T091454Z
+DTSTAMP:20261214T105434Z
 DTSTART;VALUE=DATE:20261217
 DTEND;VALUE=DATE:20261218
 SUMMARY:ET Edge Insurance Summit & Awards 2026 (date to confirm)
 LOCATION:Mumbai
-DESCRIPTION:Insurer CXOs in Mumbai\nExpected date\, not yet confirmed by 
- the organiser.\nEvent site: https://et-edge.com/conferences/insurance/\nP
- lanner: https://acrossassist-marketing.github.io/events/#et-insurance
+DESCRIPTION:Insurer CXOs\nExpected date\, not yet confirmed by the organi
+ ser.\nEvent site: https://et-edge.com/conferences/insurance/\nPlanner: ht
+ tps://acrossassist-marketing.github.io/events/#et-insurance
 URL:https://et-edge.com/conferences/insurance/
 TRANSP:TRANSPARENT
 END:VEVENT
