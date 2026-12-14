@@ -232,23 +232,34 @@ details.box li{margin:3px 0}
 .mbox .mact button:disabled{opacity:.5;cursor:default}
 .mbox .merr{color:#c0392b;font-size:13px;margin:8px 0 0;min-height:1em}
 .mbox .mlink{background:none;border:0;padding:0;margin-top:10px;color:var(--blue-ink);font:inherit;font-size:13px;cursor:pointer;text-decoration:underline}
+
+.subm{display:none;margin:2px 0 0;color:#cfe0fc;font-size:13px}
+.hib,.mfmt{display:none}
+.c-hi{background:light-dark(#fff1e5,rgba(255,139,38,.18));border-color:transparent;color:light-dark(#b45309,#ffb877)}
+@media(max-width:700px){
+ .hero{padding-top:14px;padding-bottom:14px}.hero h1{font-size:26px}
+ .hero .sub,.hero .stats{display:none}.subm{display:block}
+ .hero .signhint{font-size:12px;margin-top:6px}
+ .chips.rc{display:none}.mfmt{display:inline}
+ .hib{display:inline-block;margin-left:6px;padding:1px 7px;border-radius:999px;font-size:11px;font-weight:600;background:light-dark(#fff1e5,rgba(255,139,38,.18));color:light-dark(#b45309,#ffb877);vertical-align:middle;white-space:nowrap}
+ .nm{display:block}
+}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
 <body class="nodb">
 <div class="logobar px"><div class="wrap">
   <img src="assets/logo-horizontal.png" alt="Across Assist: Trust, Care, Protect">
-  <div class="hbtns"><button class="btn sgn" id="signb" type="button"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg><span class="t" id="signt">Sign in</span></button><button class="btn" id="copyb" title="Copy this week's update for WhatsApp or email"><svg class="i" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span class="t">Copy weekly update</span></button></div>
+  <div class="hbtns"><button class="btn sgn" id="signb" type="button"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg><span class="t" id="signt">Sign in</span></button></div>
 </div></div>
 
 <header class="hero px"><div class="wrap">
-  <div><h1>Industry events<button class="newb" id="newb" hidden></button></h1><p class="sub" id="sub">Pan-India · next 4 months</p><p class="signhint"><button type="button">Sign in</button> with your Across Assist email to mark events and see who is interested.</p></div>
+  <div><h1>Industry events<button class="newb" id="newb" hidden></button></h1><p class="subm" id="subm"></p><p class="sub" id="sub">Pan-India · next 4 months</p><p class="signhint"><button type="button">Sign in</button> with your Across Assist email to mark events and see who is interested.</p></div>
   <div class="stats" id="stats"></div>
 </div></header>
 
 <main class="px"><div class="wrap">
   <div class="fresh" id="fresh" hidden role="region" aria-label="New since your last visit"></div>
-  <div class="copybox" id="copybox" hidden><textarea id="copytext" readonly aria-label="Weekly update text"></textarea></div>
 
   <div class="bar" role="toolbar" aria-label="View and filters">
     <div class="seg" role="group" aria-label="View">
@@ -260,7 +271,6 @@ details.box li{margin:3px 0}
     <select id="f-city" aria-label="City"></select>
     <select id="f-who" aria-label="Marked as interested by"></select>
     <span class="spacer"></span>
-    <div class="legend"><span><i class="dot p-High"></i> High</span><span><i class="dot p-Medium"></i> Medium</span><span><i class="dot p-Low"></i> Low</span></div>
   </div>
 
   <section id="v-list" aria-label="Timeline"></section>
@@ -368,6 +378,7 @@ function header(){
   const NCR=/^(new delhi|delhi|gurugram|gurgaon|noida|greater noida|faridabad|ghaziabad)$/i;
   const ncr=up.filter(e=>NCR.test((e.city||'').trim())).length;
   const ni=up.filter(e=>isInt(e.id)).length;
+  $('#subm').textContent='Updated '+fmt(DATA.updated).replace(/ \d{4}$/,'')+' · '+up.length+' events · '+ncr+' in Delhi NCR'+(dbOn?' · '+ni+' starred':'');
   $('#stats').innerHTML=`<div class="stat"><b>${ncr}</b><span>${ncr===1?'event':'events'} in Delhi NCR, out of ${up.length} upcoming</span></div>`+(dbOn?`<div class="stat hot"><b>${ni}</b><span>${ni===1?'event has':'events have'} been marked as interested by the team</span></div>`:'');
   const last=up.length?up[up.length-1]:null;
   $('#sub').textContent=(up.length?MON[d(up[0].start).getMonth()]+' '+d(up[0].start).getFullYear()+' – '+MON[d(last.start).getMonth()]+' '+d(last.start).getFullYear():'No upcoming events')+' · Pan-India · Updated '+fmt(DATA.updated);
@@ -379,6 +390,7 @@ function tickets(){
 function chips(e,inDrawer){
   const out=[];
   if(!inDrawer&&isInt(e.id)&&e.isNew&&!DATA.events.every(x=>x.isNew))out.push(`<span class="chip c-upd">Updated this week</span>`);
+  if(!inDrawer&&e.relevance==='High')out.push(`<span class="chip c-hi">High priority</span>`);
   const t=FMT[fmtOf(e)];if(t)out.push(`<span class="chip" title="${esc(t[2])}">${t[1]}${esc(t[0])}</span>`);
   return out.join('');
 }
@@ -392,7 +404,7 @@ function list(){
     if(k!==cur){if(cur)html+='</div>';const cnt=up.filter(x=>{const y=d(x.start);return y.getMonth()===s.getMonth()&&y.getFullYear()===s.getFullYear()}).length;html+=`<div class="mh">${esc(k)} <span>${cnt} event${cnt>1?'s':''}</span></div><div class="list">`;cur=k}
     const multi=e.start!==e.end?'–'+d(e.end).getDate():'';
     const on=mine(e.id),any=isInt(e.id),wt=whoText(e.id);
-    html+=`<div class="rw"><button class="row ${e.relevance==='Low'?'dim':''} ${any?'int':''}" data-id="${esc(e.id)}"><span class="cal${multi.length>2?' m':''}${e.dateStatus==='To verify'?' exp':''}" ${e.dateStatus==='To verify'?'title="Expected date, not yet confirmed by the organiser"':''}><b>${esc(s.getDate())}${esc(multi)}</b><span>${esc(MON[s.getMonth()])}</span>${e.dateStatus==='To verify'?'<span class="ex">Expected</span>':''}</span><span><span class="nm"><i class="dot p-${esc(e.relevance)}" title="${esc(e.relevance)} priority"></i>${esc(short(e))}</span><span class="hk">${esc(e.city)} · ${esc(e.hook||'')}</span>${wt?`<span class="who">${I.star}${esc(wt)}</span>`:''}</span><span class="chips rc">${chips(e)}</span></button><button class="star" data-star="${esc(e.id)}" aria-pressed="${on}" aria-label="${on?'Remove from interested':'Mark as interested'}: ${esc(short(e))}" title="${on?'Interested':'Mark as interested'}">${I.star}</button></div>`;
+    html+=`<div class="rw"><button class="row ${e.relevance==='Low'?'dim':''} ${any?'int':''}" data-id="${esc(e.id)}"><span class="cal${multi.length>2?' m':''}${e.dateStatus==='To verify'?' exp':''}" ${e.dateStatus==='To verify'?'title="Expected date, not yet confirmed by the organiser"':''}><b>${esc(s.getDate())}${esc(multi)}</b><span>${esc(MON[s.getMonth()])}</span>${e.dateStatus==='To verify'?'<span class="ex">Expected</span>':''}</span><span><span class="nm">${esc(short(e))}${e.relevance==='High'?'<span class="hib">High priority</span>':''}</span><span class="hk">${esc(e.city)}<span class="mfmt"> · ${esc(fmtOf(e))}</span> · ${esc(e.hook||'')}</span>${wt?`<span class="who">${I.star}${esc(wt)}</span>`:''}</span><span class="chips rc">${chips(e)}</span></button><button class="star" data-star="${esc(e.id)}" aria-pressed="${on}" aria-label="${on?'Remove from interested':'Mark as interested'}: ${esc(short(e))}" title="${on?'Interested':'Mark as interested'}">${I.star}</button></div>`;
   }
   $('#v-list').innerHTML=html+'</div>';
 }
@@ -403,14 +415,14 @@ function planner(){
   const cols=[...Array(5)].map((_,i)=>new Date(start.getFullYear(),start.getMonth()+i,1));
   $('#planner').innerHTML=cols.map(m=>{
     const ev=up.filter(e=>{const s=d(e.start);return s.getFullYear()===m.getFullYear()&&s.getMonth()===m.getMonth()});
-    return `<div class="mcol"><div class="mname">${MONL[m.getMonth()]}<span>${ev.length||''}</span></div>${ev.map(e=>`<button class="pin" data-id="${esc(e.id)}"><i class="dot p-${esc(e.relevance)}"></i><span><b>${esc(short(e))}${isInt(e.id)?'<span class="pst" aria-label="Interested">★</span>':''}</b><small>${e.dateStatus==='To verify'?'Expected ':''}${esc(range(e))} · ${esc(e.city)}</small></span></button>`).join('')||'<div class="empty">No events yet</div>'}</div>`;
+    return `<div class="mcol"><div class="mname">${MONL[m.getMonth()]}<span>${ev.length||''}</span></div>${ev.map(e=>`<button class="pin" data-id="${esc(e.id)}"><span><b>${esc(short(e))}${isInt(e.id)?'<span class="pst" aria-label="Interested">★</span>':''}</b><small>${e.dateStatus==='To verify'?'Expected ':''}${esc(range(e))} · ${esc(e.city)}</small></span></button>`).join('')||'<div class="empty">No events yet</div>'}</div>`;
   }).join('');
 }
 
 function filters(){
   const opt=(arr,cur,all)=>arr.map(v=>`<option value="${esc(v)}"${v===cur?' selected':''}>${esc(v==='All'?all:v)}</option>`).join('');
   $('#f-lob').innerHTML=opt(['All',...new Set(DATA.events.flatMap(e=>e.lobs||[]))],F.lob,'All business lines');
-  $('#f-type').innerHTML=opt(['All','Conference','Expo'],F.type,'Conferences and expos').replace('>Conference<','>Conferences (talks and panels)<').replace('>Expo<','>Expos (exhibition floor)<');
+  $('#f-type').innerHTML=opt(['All','Conference','Expo'],F.type,'All formats').replace('>Conference<','>Conferences (talks and panels)<').replace('>Expo<','>Expos (exhibition floor)<');
   $('#f-city').innerHTML=opt(['All',...[...new Set(DATA.events.map(e=>e.city))].sort()],F.city,'All cities');
   if(dbOn){const ppl=Object.keys(MARKS).filter(u=>u!==ME&&Object.keys(MARKS[u]||{}).length);
     const o=[['all','All events'],['any','Marked by anyone'],['me','Marked by me'],...ppl.map(u=>[u,'Marked by '+fullNm(u)])];
@@ -446,7 +458,7 @@ async function refreshStar(){
 function openEv(id,push){
   const e=DATA&&DATA.events.find(x=>x.id===id);if(!e)return;
   lastFocus=document.activeElement;
-  const dl=(e.deadlines||[]).filter(x=>!x.date||d(x.date)>=today).map(x=>({...x}));
+  const dl=(e.deadlines||[]).filter(x=>(!x.date||d(x.date)>=today)&&!(!x.date&&(x.type==='Sponsor'||/sponsor|branding|\bads?\b|advert/i.test(x.label||'')))).map(x=>({...x}));
   const url=safeUrl(e.url);
   const ag=e.agenda||{status:'Unknown',topics:[]};
   const sp=e.speakers||[],so=e.sponsors||[];

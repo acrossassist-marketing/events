@@ -140,7 +140,7 @@
       "eventType": "Paid media event",
       "eventTypeNote": "Run by ET Edge, the events business linked to ET NOW, as a commercial summit with awards.",
       "short": "ET Insurance Summit",
-      "hook": "Insurer CXOs in Mumbai",
+      "hook": "Insurer CXOs",
       "purpose": "Sell",
       "format": "Conference"
     },
@@ -416,7 +416,7 @@
       "eventType": "Trade show",
       "eventTypeNote": "Commercial exhibition run by Fairfest Media. Trade visitor entry is free; exhibitors and sponsors pay.",
       "short": "OTM Mumbai",
-      "hook": "Outbound travel trade show in Mumbai",
+      "hook": "Outbound travel trade show",
       "purpose": "Sell",
       "format": "Expo"
     },
@@ -857,7 +857,7 @@
       "id": "wtm-spotlight-india-2027",
       "name": "WTM Spotlight India 2027",
       "short": "WTM Spotlight India",
-      "hook": "1,000+ curated travel buyers in Delhi",
+      "hook": "1,000+ curated travel buyers",
       "start": "2027-03-02",
       "end": "2027-03-04",
       "city": "New Delhi",
