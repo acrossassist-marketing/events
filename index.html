@@ -242,7 +242,7 @@ details.box li{margin:3px 0}
 </div></div>
 
 <header class="hero px"><div class="wrap">
-  <div><h1>Industry events<button class="newb" id="newb" hidden></button></h1><p class="sub" id="sub">Pan-India · next 6 months</p><p class="signhint"><button type="button">Sign in</button> with your Across Assist email to mark events and see who is interested.</p></div>
+  <div><h1>Industry events<button class="newb" id="newb" hidden></button></h1><p class="sub" id="sub">Pan-India · next 4 months</p><p class="signhint"><button type="button">Sign in</button> with your Across Assist email to mark events and see who is interested.</p></div>
   <div class="stats" id="stats"></div>
 </div></header>
 
@@ -351,7 +351,8 @@ const fullNm=u=>u===ME?'You':(NAMES[u]||'Someone');
 const whoText=id=>{const w=whoFor(id).sort((a,b)=>(a===ME?-1:b===ME?1:0));if(!w.length)return '';const n=w.map(nm);return (n.length<=2?n.join(' and '):n.slice(0,2).join(', ')+' and '+(n.length-2)+' more')+(n.length===1&&w[0]===ME?' are interested':n.length===1?' is interested':' are interested')};
 try{F.view=localStorage.getItem('aa-ev-view')||'list'}catch(e){}
 
-const upcoming=()=>DATA.events.filter(e=>d(e.end)>=today).sort((a,b)=>a.start.localeCompare(b.start)||RANK[a.relevance]-RANK[b.relevance]);
+const WIN=new Date(today.getFullYear(),today.getMonth()+4,today.getDate());
+const upcoming=()=>DATA.events.filter(e=>d(e.end)>=today&&d(e.start)<=WIN).sort((a,b)=>a.start.localeCompare(b.start)||RANK[a.relevance]-RANK[b.relevance]);
 const whoOk=e=>F.who==='all'||(F.who==='any'?isInt(e.id):F.who==='me'?mine(e.id):!!(MARKS[F.who]&&MARKS[F.who][e.id]));
 const visible=e=>whoOk(e)&&(F.lob==='All'||(e.lobs||[]).includes(F.lob))&&(F.type==='All'||e.eventType===F.type)&&(F.city==='All'||e.city===F.city);
 const deadlines=(list,all0)=>{
@@ -398,9 +399,8 @@ function list(){
 
 function planner(){
   const up=upcoming().filter(visible);
-  const first=up.length?d(up[0].start):today;
-  const start=new Date(first.getFullYear(),first.getMonth(),1);
-  const cols=[...Array(6)].map((_,i)=>new Date(start.getFullYear(),start.getMonth()+i,1));
+  const start=new Date(today.getFullYear(),today.getMonth(),1);
+  const cols=[...Array(5)].map((_,i)=>new Date(start.getFullYear(),start.getMonth()+i,1));
   $('#planner').innerHTML=cols.map(m=>{
     const ev=up.filter(e=>{const s=d(e.start);return s.getFullYear()===m.getFullYear()&&s.getMonth()===m.getMonth()});
     return `<div class="mcol"><div class="mname">${MONL[m.getMonth()]}<span>${ev.length||''}</span></div>${ev.map(e=>`<button class="pin" data-id="${esc(e.id)}"><i class="dot p-${esc(e.relevance)}"></i><span><b>${esc(short(e))}${isInt(e.id)?'<span class="pst" aria-label="Interested">★</span>':''}</b><small>${e.dateStatus==='To verify'?'Expected ':''}${esc(range(e))} · ${esc(e.city)}</small></span></button>`).join('')||'<div class="empty">No events yet</div>'}</div>`;
