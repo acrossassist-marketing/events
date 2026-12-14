@@ -571,7 +571,7 @@ async function saveName(){
   const name=$('#sm-name').value.trim().replace(/\s+/g,' ');const err=$('#sm-e3');
   if(name.length<2){err.textContent='Please enter your name.';return}
   const {error}=await SB.from('profiles').upsert({id:ME,name:name.slice(0,60)});
-  if(error){err.textContent='Couldn’t save. Try again.';return}
+  if(error){console.error(error);err.textContent='Couldn’t save ('+(error.code||'')+' '+String(error.message||'').slice(0,80)+'). Try again.';return}
   closeSign();const {data}=await SB.auth.getUser();await startSession(data.user);toast('Welcome, '+name.split(' ')[0]+'. Tap the star on any event to mark interest.');
 }
 async function signOut(){if(!confirm('Sign out on this device?'))return;await SB.auth.signOut();if(CH){SB.removeChannel(CH);CH=null}ME=null;MARKS={};NAMES={};FIRST=true;startSession(null);render()}
