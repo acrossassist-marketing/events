@@ -561,7 +561,8 @@ async function verifyCode(){
   const token=$('#sm-code').value.replace(/\s/g,'');const err=$('#sm-e2');err.textContent='';
   if(!/^\d{6,10}$/.test(token)){err.textContent='Enter the code from the email.';return}
   const b=$('#sm-verify');b.disabled=true;b.textContent='Checking…';
-  const {data,error}=await SB.auth.verifyOtp({email:PEND_EMAIL,token,type:'email'});
+  let {data,error}=await SB.auth.verifyOtp({email:PEND_EMAIL,token,type:'email'});
+  if(error){const r2=await SB.auth.verifyOtp({email:PEND_EMAIL,token,type:'signup'});if(!r2.error){data=r2.data;error=null}}
   b.disabled=false;b.textContent='Sign in';
   if(error){err.textContent='That code didn’t work or has expired. Try again or ask for a new one.';return}
   closeSign();await startSession(data.user);
