@@ -1,0 +1,17 @@
+# Free Supabase projects pause after 7 days with no database activity.
+# This reads one row every 3 days (about 8:47 am IST) so sign-in and stars keep working.
+# It uses the same public key the website uses and changes nothing.
+name: Keep Supabase awake
+on:
+  schedule:
+    - cron: "17 3 */3 * *"
+  workflow_dispatch:
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Read one row
+        run: |
+          curl -sS "https://cujbtmtkbcyvkqzzbfvx.supabase.co/rest/v1/profiles?select=id&limit=1" \
+            -H "apikey: sb_publishable_E8m0l5I3nB0xujsl-Ruvbw_JrzBS0n9" \
+            -o /dev/null -w "HTTP %{http_code}\n"
