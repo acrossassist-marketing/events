@@ -279,7 +279,6 @@ details.box li{margin:3px 0}
   <footer>
     <details><summary>How events are picked</summary>
       <ul>
-        <li><b>Priority</b> depends mainly on who attends. High means buyers (insurers, banks, NBFCs, OEMs, retailers, travel firms, hospitals), a fit with a business line, and a senior audience.</li>
         <li><b>Tech and AI</b> events are included only when the sessions match how Across Assist runs: AI in claims and customer service, contact centres, CRM, field service and connected cars. Developer, coding and general tech events are left out.</li>
         <li><b>Conference</b> means talks and panels. <b>Expo</b> means an exhibition floor with stalls to walk. Open an event to see who organises it and what it costs.</li>
         <li><b>Star</b> an event to mark yourself as interested. Everyone with access sees who is interested in what. The list is refreshed every Monday.</li>
@@ -390,7 +389,6 @@ function tickets(){
 function chips(e,inDrawer){
   const out=[];
   if(!inDrawer&&isInt(e.id)&&e.isNew&&!DATA.events.every(x=>x.isNew))out.push(`<span class="chip c-upd">Updated this week</span>`);
-  if(!inDrawer&&e.relevance==='High')out.push(`<span class="chip c-hi">High priority</span>`);
   const t=FMT[fmtOf(e)];if(t)out.push(`<span class="chip" title="${esc(t[2])}">${t[1]}${esc(t[0])}</span>`);
   return out.join('');
 }
@@ -404,7 +402,7 @@ function list(){
     if(k!==cur){if(cur)html+='</div>';const cnt=up.filter(x=>{const y=d(x.start);return y.getMonth()===s.getMonth()&&y.getFullYear()===s.getFullYear()}).length;html+=`<div class="mh">${esc(k)} <span>${cnt} event${cnt>1?'s':''}</span></div><div class="list">`;cur=k}
     const multi=e.start!==e.end?'–'+d(e.end).getDate():'';
     const on=mine(e.id),any=isInt(e.id),wt=whoText(e.id);
-    html+=`<div class="rw"><button class="row ${e.relevance==='Low'?'dim':''} ${any?'int':''}" data-id="${esc(e.id)}"><span class="cal${multi.length>2?' m':''}${e.dateStatus==='To verify'?' exp':''}" ${e.dateStatus==='To verify'?'title="Expected date, not yet confirmed by the organiser"':''}><b>${esc(s.getDate())}${esc(multi)}</b><span>${esc(MON[s.getMonth()])}</span>${e.dateStatus==='To verify'?'<span class="ex">Expected</span>':''}</span><span><span class="nm">${esc(short(e))}${e.relevance==='High'?'<span class="hib">High priority</span>':''}</span><span class="hk">${esc(e.city)}<span class="mfmt"> · ${esc(fmtOf(e))}</span> · ${esc(e.hook||'')}</span>${wt?`<span class="who">${I.star}${esc(wt)}</span>`:''}</span><span class="chips rc">${chips(e)}</span></button><button class="star" data-star="${esc(e.id)}" aria-pressed="${on}" aria-label="${on?'Remove from interested':'Mark as interested'}: ${esc(short(e))}" title="${on?'Interested':'Mark as interested'}">${I.star}</button></div>`;
+    html+=`<div class="rw"><button class="row ${any?'int':''}" data-id="${esc(e.id)}"><span class="cal${multi.length>2?' m':''}${e.dateStatus==='To verify'?' exp':''}" ${e.dateStatus==='To verify'?'title="Expected date, not yet confirmed by the organiser"':''}><b>${esc(s.getDate())}${esc(multi)}</b><span>${esc(MON[s.getMonth()])}</span>${e.dateStatus==='To verify'?'<span class="ex">Expected</span>':''}</span><span><span class="nm">${esc(short(e))}</span><span class="hk">${esc(e.city)}<span class="mfmt"> · ${esc(fmtOf(e))}</span> · ${esc(e.hook||'')}</span>${wt?`<span class="who">${I.star}${esc(wt)}</span>`:''}</span><span class="chips rc">${chips(e)}</span></button><button class="star" data-star="${esc(e.id)}" aria-pressed="${on}" aria-label="${on?'Remove from interested':'Mark as interested'}: ${esc(short(e))}" title="${on?'Interested':'Mark as interested'}">${I.star}</button></div>`;
   }
   $('#v-list').innerHTML=html+'</div>';
 }
@@ -463,7 +461,7 @@ function openEv(id,push){
   const ag=e.agenda||{status:'Unknown',topics:[]};
   const sp=e.speakers||[],so=e.sponsors||[];
   const coll=(title,status,items,emptyTxt,open)=>`<details class="box"${open?' open':''}><summary>${esc(title)}<span>${esc(status)}</span></summary>${items.length?ul(items):`<p class="src" style="margin:8px 0 0">${esc(emptyTxt)}</p>`}</details>`;
-  $('#drawer').innerHTML=`<div class="dh"><div class="top"><div class="chips"><span class="chip">${esc(e.relevance)} priority</span>${chips(e,true)}</div><button class="x" id="d-close" aria-label="Close">${I.x}</button></div><h2 id="d-title">${esc(e.name)}</h2><p>${e.dateStatus==='To verify'?'Expected ':''}${esc(range(e))} ${esc(d(e.start).getFullYear())} · ${esc(e.city)}</p><button class="dstar" id="d-star" data-star="${esc(e.id)}" aria-pressed="false"></button><span class="dby" id="d-by"></span></div>
+  $('#drawer').innerHTML=`<div class="dh"><div class="top"><div class="chips">${chips(e,true)}</div><button class="x" id="d-close" aria-label="Close">${I.x}</button></div><h2 id="d-title">${esc(e.name)}</h2><p>${e.dateStatus==='To verify'?'Expected ':''}${esc(range(e))} ${esc(d(e.start).getFullYear())} · ${esc(e.city)}</p><button class="dstar" id="d-star" data-star="${esc(e.id)}" aria-pressed="false"></button><span class="dby" id="d-by"></span></div>
   <div class="db">
     ${dl.length?`<div class="box next"><div class="lbl">${I.cal}Key dates and contacts</div><ul>${dl.map(x=>`<li><b>${x.date?esc(dm(x.date)):'Open'}</b><span>${esc(x.label)}${x.note?`<span class="nt">${esc(x.note)}</span>`:''}</span></li>`).join('')}</ul></div>`:''}
     ${(()=>{const c=calLinks(e);return `<div class="box calbox"><div class="lbl">${I.cal}Add to calendar</div><div class="calbtns"><a class="pri" href="${esc(c.outlook)}" target="_blank" rel="noopener">Outlook</a><a href="${esc(c.apple)}">Apple Calendar</a><a href="${esc(c.google)}" target="_blank" rel="noopener">Google Calendar</a></div><p>Adds an all-day entry with the event link and planner link.${c.tbc?' The date isn\u2019t confirmed yet, so the title says \u201cdate to confirm\u201d.':''} Apple Calendar opens the event on iPhone or Mac; tap Add.</p></div>`})()}
